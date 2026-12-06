@@ -1,0 +1,819 @@
+<!doctype html><html><head><meta charset=utf8>
+<meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>雕塑學系後台原型</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 版面：左側依資料種類分區的導覽 + 中間工作區 + 右側可收合的「情境測試」面板 */
+:root{
+  --navy:#203864; --navy-2:#2d4b80; --yellow:#F5E62E;
+  --bg:#f3f4f7; --surface:#ffffff; --surface-2:#eef1f6; --line:#d6dbe4;
+  --fg:#1b2333; --muted:#5d677a; --accent:#203864; --accent-fg:#ffffff;
+  --ok:#1f7a4d; --ok-bg:#e3f3ea; --warn:#8a5a00; --warn-bg:#fff4d6; --bad:#a3262a; --bad-bg:#fbe5e5; --info-bg:#e6edf8;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161e; --surface:#1a2030; --surface-2:#222a3c; --line:#334058; --fg:#e6e9f0; --muted:#9aa5ba;
+  --accent:#8fb0ea; --accent-fg:#0f1522; --ok:#6fd3a0; --ok-bg:#16352a; --warn:#f0c76a; --warn-bg:#3a2f12; --bad:#f19a9a; --bad-bg:#3d1c1e; --info-bg:#1f2b44; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161e; --surface:#1a2030; --surface-2:#222a3c; --line:#334058; --fg:#e6e9f0; --muted:#9aa5ba;
+  --accent:#8fb0ea; --accent-fg:#0f1522; --ok:#6fd3a0; --ok-bg:#16352a; --warn:#f0c76a; --warn-bg:#3a2f12; --bad:#f19a9a; --bad-bg:#3d1c1e; --info-bg:#1f2b44; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#203864;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#203864}
+.brand{font-weight:700;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
+.brand small{font-weight:400;opacity:.8;font-size:12px;border:1px solid rgba(255,255,255,.4);padding:0 6px;border-radius:4px}
+.top .sp{flex:1}
+.top label{font-size:13px;opacity:.9}
+.top select{background:#fff;color:#1b2333;border:0;border-radius:6px;padding:4px 8px;max-width:340px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.warnb{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.btn.badb{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:2px 10px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.top .btn{background:var(--yellow);color:#1b2333;border-color:var(--yellow);font-weight:500}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100% - 52px)}
+nav.side{background:var(--surface);border-right:1px solid var(--line);padding:12px 8px}
+nav.side h4{margin:14px 10px 4px;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.08em}
+nav.side button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+nav.side button:hover{background:var(--surface-2)}
+nav.side button.on{background:var(--info-bg);color:var(--accent);font-weight:700}
+.cnt{font-size:12px;background:var(--bad);color:#fff;border-radius:10px;padding:0 7px;font-family:var(--mono)}
+.cnt.n{background:var(--muted)}
+main{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+h1{font-size:22px;margin:0 0 4px;text-wrap:balance}
+h2{font-size:17px;margin:18px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--surface-2)}
+.id{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap;line-height:1.6}
+.p-ok{color:var(--ok);background:var(--ok-bg)} .p-warn{color:var(--warn);background:var(--warn-bg)} .p-bad{color:var(--bad);background:var(--bad-bg)} .p-info{color:var(--accent);background:var(--info-bg)} .p-mute{color:var(--muted);background:var(--surface-2)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;font-weight:500}
+.field .req{color:var(--bad)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 9px;width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.field input:disabled,.field select:disabled,.field textarea:disabled,td select:disabled{background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+.field .hint{font-size:12px;color:var(--muted)}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--bad)}
+.fc{background:var(--bad-bg);color:var(--bad);border-radius:6px;padding:6px 9px;font-size:13px}
+.fc b{font-weight:700}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.tabs button .lock{font-size:11px;color:var(--muted)}
+.banner{border-radius:8px;padding:10px 14px;margin-bottom:12px;border:1px solid}
+.b-info{background:var(--info-bg);border-color:var(--accent)} .b-warn{background:var(--warn-bg);border-color:var(--warn)} .b-ok{background:var(--ok-bg);border-color:var(--ok)} .b-bad{background:var(--bad-bg);border-color:var(--bad)}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.aside .card{position:sticky;top:70px}
+.meter{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--accent)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding:0;list-style:none}
+.steps li{font-size:13px;padding:4px 10px;border-radius:14px;background:var(--surface-2);color:var(--muted)}
+.steps li.on{background:var(--accent);color:var(--accent-fg)}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{width:84px;height:84px;border-radius:6px;background:linear-gradient(135deg,var(--surface-2),var(--line));display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;padding:4px}
+.diff del{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.diff ins{background:var(--ok-bg);color:var(--ok);text-decoration:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#1b2333;color:#fff;padding:10px 18px;border-radius:8px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,25,.5);z-index:40;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);border-radius:12px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.public{font-family:var(--font);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.public .bar{background:#203864;color:#fff;padding:6px 12px;font-size:12px;font-family:var(--mono)}
+.public .pg{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px}
+.public .img{aspect-ratio:4/3;max-width:100%;background:linear-gradient(135deg,#c9ccd3,#8d93a0);border-radius:4px;display:grid;place-items:center;color:#fff;font-size:13px}
+.public .img.small{aspect-ratio:auto;height:90px;width:120px}
+.label-card{border-left:3px solid #203864;padding-left:12px;font-size:14px}
+.label-card dt{font-size:12px;color:var(--muted)} .label-card dd{margin:0 0 6px}
+/* 情境測試面板 */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,.12);padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer .body{padding:14px 16px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.scn{border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:var(--surface)}
+.scn:hover{border-color:var(--accent)}
+.scn.done{border-color:var(--ok);background:var(--ok-bg)}
+.scn h5{margin:0;font-size:14px}
+.scn p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.task{background:var(--info-bg);border-radius:8px;padding:12px}
+.task ol{margin:6px 0 0;padding-left:20px;font-size:13px}
+.kbd{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:0 5px;border-radius:4px}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.todo .t{flex:1;min-width:0}
+.todo .t b{font-weight:500}
+.todo .t div{font-size:13px;color:var(--muted)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:3px 0}
+.chk input{margin-top:5px}
+.cm{font-size:13px;background:var(--warn-bg);border-left:3px solid var(--warn);padding:4px 8px;border-radius:0 4px 4px 0;color:var(--fg)}
+.cmbox{display:none} .cmbox.show{display:block}
+.mini{font-size:12px;color:var(--muted)}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-right:0;border-bottom:1px solid var(--line)}
+  nav.side h4{display:none}
+  nav.side button{width:auto;white-space:nowrap;gap:6px}
+  .editor{grid-template-columns:1fr}
+  .aside .card{position:static}
+  .editor .aside{order:-1}
+  .top select{max-width:100%}
+  .public .pg{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="top">
+  <div class="brand">雕塑學系 內容後台 <small>原型・示範資料</small></div>
+  <span class="sp"></span>
+  <label for="roleSel">目前身分</label>
+  <select id="roleSel"></select>
+  <button class="btn" id="openScn" type="button">情境測試</button>
+</div>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="後台選單"></nav>
+  <main id="main"></main>
+</div>
+<div id="drawer" class="drawer" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+/* ---------- 示範資料（人名皆為虛構） ---------- */
+const ROLES = {
+  office:  {name:'陳怡君', title:'系辦行政', sys:'編輯', scope:['web','people','exh','works-view']},
+  coll:    {name:'李佳穎', title:'典藏助理', sys:'編輯', scope:['works','rights','coll','people-view','exh','images']},
+  helper:  {name:'黃柏翰', title:'建檔工讀生', sys:'編輯', scope:['works-catalog']},
+  head:    {name:'吳文正', title:'系主任（網站審核）', sys:'審核', scope:['review-web']},
+  collrev: {name:'林素真', title:'典藏負責老師（典藏審核）', sys:'審核', scope:['review-coll']},
+  admin:   {name:'蔡宗翰', title:'資訊窗口', sys:'管理', scope:['admin']}
+};
+const MEDIA = ['銅','不鏽鋼','鐵','鋁','石（大理石）','石（花崗岩）','木','陶','玻璃','樹脂','複合媒材','數位與影像','裝置'];
+const today = '2026-11-27';
+let S; // 全域狀態
+function seed(){
+  const people = [
+    {id:'p1',name:'張明德',en:'Chang Ming-te',kind:'教師',status:'在職',post:'專任教授',since:2006,courses:['雕塑創作（三）','金屬鑄造'],workshop:'金屬工坊',email:'—'},
+    {id:'p2',name:'劉雅文',en:'Liu Ya-wen',kind:'教師',status:'在職',post:'專任副教授',since:2012,courses:['陶塑'],workshop:'陶藝工坊'},
+    {id:'p3',name:'周子傑',en:'Chou Tzu-chieh',kind:'教師',status:'在職',post:'兼任助理教授',since:2019,courses:['數位雕塑'],workshop:''},
+    {id:'p4',name:'王小明',en:'Wang Hsiao-ming',kind:'系友',status:'—',post:'2019 學士班畢業',since:2015,courses:[],workshop:''},
+    {id:'p5',name:'許書豪',en:'',kind:'學生',status:'在學',post:'碩士班二年級',since:2025,courses:[],workshop:''},
+    {id:'p6',name:'鄭婷',en:'Cheng Ting',kind:'學生',status:'在學',post:'學士班四年級',since:2023,courses:[],workshop:''},
+    {id:'p7',name:'蘇育成',en:'',kind:'校外',status:'—',post:'金工師傅（協力）',since:0,courses:[],workshop:''}
+  ];
+  const W = (o)=>Object.assign({id:'',title:'',titleEn:'',creators:[],year:'',medium:'',exh:'',images:0,status:'已上線',level:'基本資料',dims:'',edition:'',desc:'',descEn:'',keywords:'',location:'',pub:'完整公開',rights:[],comments:{},photog:'',promo:'',lock:null,live:null,history:[]},o);
+  const works = [
+    W({id:'w-000118',title:'山之息',titleEn:'Breath of the Mountain',creators:[{pid:'p1',role:'創作者'}],year:'2021',medium:'銅',exh:'e1',images:3,level:'已收錄典藏',dims:'86 × 40 × 38 cm',edition:'3/5',desc:'以脫蠟鑄造表現山體呼吸的節奏。',descEn:'Lost-wax bronze evoking the rhythm of a breathing mountain.',keywords:'山、脫蠟鑄造',location:'本系典藏室',rights:[{pid:'p1',state:'已同意'}],photog:'系辦攝影',promo:'張明德老師的代表作，曾於教師聯展展出。'}),
+    W({id:'w-000204',title:'日常的重量',titleEn:'',creators:[{pid:'p6',role:'創作者'}],year:'2025',medium:'陶',exh:'e1',images:2,level:'著錄中',dims:'',desc:'',keywords:'',rights:[{pid:'p6',state:'已同意'}],photog:'鄭婷'}),
+    W({id:'w-000205',title:'城市切片',titleEn:'City Slices',creators:[{pid:'p5',role:'創作者'},{pid:'p2',role:'指導老師'}],year:'2025',medium:'複合媒材',exh:'e1',images:4,level:'著錄完成',status:'待審核',reviewScope:'coll',dims:'120 × 60 × 45 cm',edition:'單件',desc:'以回收建材切片重組城市記憶。',descEn:'',keywords:'城市、回收',location:'作者自藏',rights:[{pid:'p5',state:'已同意'}],photog:'許書豪',submittedBy:'coll',submittedAt:'2026-11-26'}),
+    W({id:'w-000207',title:'共生：金屬與土',titleEn:'Symbiosis',creators:[{pid:'p1',role:'創作者'},{pid:'p5',role:'創作者'},{pid:'p7',role:'協力'}],year:'2024',medium:'複合媒材',exh:'e2',images:3,level:'著錄中',dims:'210 × 150 × 150 cm',desc:'師生合作的公共藝術提案模型。',keywords:'公共藝術',rights:[{pid:'p1',state:'已同意'},{pid:'p5',state:'待確認'}],pub:'僅列目錄',photog:'系辦攝影'}),
+    W({id:'w-000150',title:'褶',titleEn:'Fold',creators:[{pid:'p4',role:'創作者'}],year:'2019',medium:'不鏽鋼',exh:'e3',images:2,level:'基本資料',rights:[{pid:'p4',state:'已同意'}],photog:'王小明',promo:'2019 畢業展評審推薦作品。'}),
+    W({id:'w-000163',title:'靜默的木',titleEn:'',creators:[{pid:'p3',role:'創作者'}],year:'2023',medium:'木',exh:'',images:1,level:'基本資料',rights:[{pid:'p3',state:'已同意'}],photog:'周子傑'})
+  ];
+  works[1].lock = null;
+  const exhs = [
+    {id:'e1',name:'2025 雕塑學系畢業展「重量」',year:'2025',place:'臺北當代藝術館'},
+    {id:'e2',name:'2024 公共藝術提案展',year:'2024',place:'本校藝術大樓'},
+    {id:'e3',name:'2019 雕塑學系畢業展',year:'2019',place:'華山 1914'}
+  ];
+  const news = [
+    {id:'n1',title:'115 學年度學士班個人申請第二階段甄試說明',cat:'招生',status:'待審核',reviewScope:'web',pin:true,pinUntil:'2026-12-20',date:'2026-11-26',by:'office',body:'甄試日期、報到時間與作品集規定。',works:[],submittedAt:'2026-11-26'},
+    {id:'n2',title:'劉雅文老師獲 2026 陶藝雙年展首獎',cat:'獲獎',status:'已上線',pin:true,pinUntil:'2026-12-01',date:'2026-11-10',by:'office',body:'',works:[]},
+    {id:'n3',title:'金屬工坊 12 月開放時間調整',cat:'系所公告',status:'已上線',pin:false,date:'2026-11-20',by:'office',body:'',works:[]}
+  ];
+  return {role:'office', view:'home', param:null, tab:'basic', people, works, exhs, news,
+    nextWork:301, publishLog:[{t:'2026-11-26 16:02',what:'消息 1 則、作品 3 件',by:'陳怡君',ok:true}],
+    requests:[], importState:null, tiered:true, scn:null, results:{}, showHints:false, editingNews:null, peopleWizard:null, ann:[]};
+}
+S = seed();
+
+/* ---------- 小工具 ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R = ()=>ROLES[S.role];
+const can = k=>R().scope.includes(k);
+const P = id=>S.people.find(p=>p.id===id);
+const Wk = id=>S.works.find(w=>w.id===id);
+const E = id=>S.exhs.find(e=>e.id===id);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,3400)}
+function pillStatus(s){const m={'上線中':'p-info','已上線':'p-ok','草稿':'p-mute','待審核':'p-info','退回修改':'p-bad','修改中':'p-warn','已下架':'p-mute','排入發布':'p-info'};return `<span class="pill ${m[s]||'p-mute'}">${esc(s)}</span>`}
+function pillLevel(l){const m={'基本資料':'p-mute','著錄中':'p-warn','著錄完成':'p-info','已收錄典藏':'p-ok'};return `<span class="pill ${m[l]}">${esc(l)}</span>`}
+function rightsNeed(w){ const ids=w.creators.filter(c=>c.role==='創作者').map(c=>c.pid); return ids.map(pid=>w.rights.find(r=>r.pid===pid)||{pid,state:'待確認'}); }
+function rightsSummary(w){
+  if(w.revoked) return '已撤回';
+  const need=rightsNeed(w); if(!need.length) return '待確認';
+  const ok=need.filter(r=>r.state==='已同意').length;
+  if(ok===need.length) return '已同意';
+  if(need.some(r=>r.state==='不同意')) return '有人不同意';
+  return ok>0?'部分同意':'待確認';
+}
+function pillRights(w){const s=rightsSummary(w);const m={'已同意':'p-ok','部分同意':'p-warn','待確認':'p-warn','有人不同意':'p-bad','已撤回':'p-bad'};return `<span class="pill ${m[s]}">${s}</span>`}
+function creatorsText(w,withRole){return w.creators.map(c=>esc(P(c.pid)?.name||'?')+(withRole&&c.role!=='創作者'?`（${esc(c.role)}）`:'')).join('、')}
+function track(ev,data){ if(S.scn){ const r=S.results[S.scn]; r.events.push(ev); checkScenario(ev,data);} }
+
+/* ---------- 選單 ---------- */
+function counts(){
+  const r=S.role;
+  const mine = S.works.filter(w=>w.status==='退回修改'&&w.submittedBy===r).length + S.news.filter(n=>n.status==='退回修改'&&n.by===r).length;
+  const rv = reviewItems().length;
+  return {mine,rv};
+}
+function navItems(){
+  const r=S.role, items=[];
+  items.push(['','home','我的待辦']);
+  if(can('web')) items.push(['網站內容','news','消息'],['網站內容','pages','頁面與招生']);
+  if(can('people')||can('people-view')||can('works')||can('works-view')||can('exh')||can('works-catalog')) {
+    if(can('people')||can('people-view')) items.push(['共用資料','people','人物']);
+    items.push(['共用資料','works','作品']);
+    if(can('exh')) items.push(['共用資料','exh','展覽']);
+    if(can('images')||can('web')) items.push(['共用資料','images','圖片庫']);
+  }
+  if(can('works')||can('works-catalog')) items.push(['典藏管理','catalog','著錄工作清單']);
+  if(can('works')) items.push(['典藏管理','import','批次匯入作品'],['典藏管理','rights','授權追蹤']);
+  if(can('review-web')||can('review-coll')) items.push(['審核','review','待我審核']);
+  if(r==='admin') items.push(['系統','users','帳號與角色'],['系統','vocab','詞彙（媒材等）'],['系統','log','操作紀錄']);
+  items.push(['系統','publog','發布紀錄']);
+  return items;
+}
+function renderNav(){
+  const c=counts(); let html='', last=null;
+  for(const [g,v,label] of navItems()){
+    if(g!==last){ if(g) html+=`<h4>${g}</h4>`; last=g;}
+    let badge='';
+    if(v==='home'&&c.mine) badge=`<span class="cnt">${c.mine}</span>`;
+    if(v==='review'&&c.rv) badge=`<span class="cnt">${c.rv}</span>`;
+    if(v==='rights'){const n=S.works.filter(w=>!['已同意','已撤回'].includes(rightsSummary(w))).length; if(n) badge=`<span class="cnt n">${n}</span>`}
+    html+=`<button type="button" data-go="${v}" class="${S.view===v?'on':''}">${label}${badge}</button>`;
+  }
+  $('#side').innerHTML=html;
+}
+
+/* ---------- 頁面 ---------- */
+const VIEWS = {};
+function go(v,param){ if(v==='work'){ const w=Wk(param); if(w&&w.status==='退回修改'&&Object.keys(w.comments).length){ const tabMap={'基本資料':'basic','典藏著錄':'catalog','授權':'rights'}; setTimeout(()=>{},0); S._openTab=tabMap[fieldTab(Object.keys(w.comments)[0])]; } } if(v==='news-new') initNewsNew(); if(v==='news-edit') initNewsEdit(param); if(v==='work-new'){ param=initWorkNew(param); v='work'; } S.view=v;S.param=param??null; if(v!=='work') S.tab='basic'; if(v==='work'){ S.tab=S._openTab||'basic'; S._openTab=null; } render(); window.scrollTo(0,0); track('go:'+v,param)}
+function render(){ renderNav(); const f=VIEWS[S.view]||VIEWS.home; $('#main').innerHTML=f(); bindAfter(); }
+
+VIEWS.home = ()=>{
+  const r=S.role, rr=R(); const todos=[];
+  if(r==='office'){
+    S.news.filter(n=>n.status==='退回修改').forEach(n=>todos.push(['bad','退回修改',`消息「${n.title}」被退回`,'審核者留了意見，打開後意見會顯示在欄位旁。',`news-edit:${n.id}`,'去修改']));
+    S.news.filter(n=>n.pin&&n.status==='已上線'&&n.pinUntil<='2026-12-05').forEach(n=>todos.push(['warn','置頂快到期',`「${n.title}」置頂到 ${n.pinUntil}`,'到期後自動取消置頂，不需要手動處理。要延長才按右邊。',`news-edit:${n.id}`,'延長置頂']));
+    S.requests.filter(q=>q.state==='已建檔').forEach(q=>todos.push(['info','作品已建檔',`你請求的作品「${q.title}」已建檔`,'系統已自動把作品關聯到你的消息，作品通過審核後，文章底下就會出現作品卡片。不需要再做什麼。',`news-edit:${q.newsId}`,'看看']));
+    S.people.filter(p=>p.pendingCourse).forEach(p=>todos.push(['warn','待處理',`${p.name}老師離職後，${p.pendingCourse.join('、')} 尚未指定授課老師`,'課程頁目前顯示「授課教師待公告」。',`person:${p.id}`,'指定']));
+  }
+  if(r==='coll'||r==='helper'){
+    S.works.filter(w=>w.status==='退回修改').forEach(w=>todos.push(['bad','退回修改',`作品 ${w.id}「${w.title}」被退回`,'意見會顯示在欄位旁。',`work:${w.id}`,'去修改']));
+    S.requests.filter(q=>q.state==='待建檔').forEach(q=>todos.push(['info','建檔請求',`${q.from}請你建檔：${q.title}`,`來自消息「${q.newsTitle}」。${q.note||''}`,`work-new:${q.id}`,'開始建檔']));
+    if(r==='coll'){
+      const n=S.works.filter(w=>rightsSummary(w)!=='已同意').length; if(n) todos.push(['warn','授權',`${n} 件作品授權未齊`,'授權追蹤清單會列出下次要跟進的日期。','rights','打開清單']);
+      if(S.importState&&S.importState.step<6) todos.push(['warn','未完成',`批次匯入「${E(S.importState.exh)?.name||''}」做到第 ${S.importState.step} 步`,'可以從中斷的地方繼續。','import','繼續']);
+    }
+    const c=S.works.filter(w=>w.level==='著錄中'||w.level==='基本資料').length; todos.push(['info','著錄',`${c} 件作品待補著錄`,'從著錄工作清單一件一件補，可以「儲存並下一筆」。','catalog','打開清單']);
+  }
+  if(r==='head'||r==='collrev'){
+    const n=reviewItems().length; if(n) todos.push(['info','審核',`${n} 筆等你審核`,'最舊的一筆送出於 '+(reviewItems()[0]?.submittedAt||'—'),'review','開始審核']);
+    else todos.push(['ok','審核','目前沒有等你審核的資料','有新的送審時，後台和學校信箱都會通知你。','review','查看']);
+  }
+  if(r==='admin') todos.push(['info','系統','本月沒有異常登入','帳號、詞彙與典藏集設定在左側「系統」。','users','帳號與角色']);
+  return `<h1>${esc(rr.name)}，早安</h1><p class="sub">${esc(rr.title)}・系統角色：${esc(rr.sys)}　今天是 ${today}</p>
+  <div class="card"><h2 style="margin-top:0">我的待辦</h2>${todos.length?todos.map(t=>`<div class="todo"><span class="pill p-${t[0]==='ok'?'ok':t[0]}">${t[1]}</span><div class="t"><b>${esc(t[2])}</b><div>${esc(t[3])}</div></div><button class="btn sm" data-go="${t[4]}">${t[5]}</button></div>`).join(''):'<p class="mini">沒有待辦。</p>'}</div>
+  ${r==='office'?`<h2>常用</h2><div class="row"><button class="btn pri" data-go="news-new">新增消息</button><button class="btn" data-go="people">更新師資資料</button></div>`:''}
+  ${r==='coll'?`<h2>常用</h2><div class="row"><button class="btn pri" data-go="import">展覽後批次匯入</button><button class="btn" data-go="work-new">新增一件作品</button><button class="btn" data-go="catalog">補著錄</button></div>`:''}`;
+};
+
+/* ----- 消息 ----- */
+VIEWS.news = ()=>`<div class="row" style="justify-content:space-between"><div><h1>消息</h1><p class="sub">一般消息編輯可直接發布；招生與法規類要送審。</p></div><button class="btn pri" data-go="news-new">新增消息</button></div>
+<div class="tw"><table><thead><tr><th>標題</th><th>分類</th><th>狀態</th><th>置頂</th><th>日期</th></tr></thead><tbody>
+${S.news.map(n=>`<tr class="click" data-go="news-edit:${n.id}"><td>${esc(n.title)}</td><td>${n.cat}</td><td>${pillStatus(n.status)}</td><td>${n.pin?'到 '+n.pinUntil:'—'}</td><td class="id">${n.date}</td></tr>`).join('')}
+</tbody></table></div>`;
+function initNewsNew(){ S.editingNews={id:'n'+(S.news.length+1),title:'',cat:'活動訊息',status:'草稿',pin:false,pinUntil:'',date:today,by:S.role,body:'',summary:'',photos:[],works:[],isNew:true}; }
+function initNewsEdit(id){ const n=S.news.find(x=>x.id===id); S.editingNews=JSON.parse(JSON.stringify(n)); S.editingNews.photos=S.editingNews.photos||[]; S.editingNews.summary=S.editingNews.summary||''; }
+VIEWS['news-new'] = ()=>newsForm();
+VIEWS['news-edit'] = ()=>newsForm();
+const ADM_WORDS=/招生|甄試|簡章|報名|考試|錄取|學分|法規|辦法/;
+function needsReview(cat,n){ if(['招生','法規與表格'].includes(cat)) return true; return !!(n&&ADM_WORDS.test((n.title||'')+(n.body||''))); }
+function admFlag(n){ return !['招生','法規與表格'].includes(n.cat) && ADM_WORDS.test((n.title||'')+(n.body||'')); }
+function newsForm(){
+  const n=S.editingNews; const pinned=S.news.filter(x=>x.pin&&x.id!==n.id&&x.status==='已上線').length;
+  const c=n.comments||{};
+  const cm=k=>c[k]?`<div class="cm">審核意見：${esc(c[k])}</div>`:'';
+  return `<p class="mini"><a href="#" data-go="news">消息</a> › ${n.isNew?'新增':'編輯'}</p>
+  <h1>${n.isNew?'新增消息':esc(n.title)}</h1>
+  ${n.status==='退回修改'?`<div class="banner b-bad"><b>被退回：</b>${esc(n.returnNote||'')}　修改後按「重新送審」。</div>`:''}
+  ${n.status==='已上線'?`<div class="banner b-info">這則已上線。修改並發布後才會替換網站上的版本。</div>`:''}
+  <div class="editor"><div class="card stack">
+    <div class="grid-form">
+      <div class="field"><label for="nCat">分類 <span class="req">*</span></label><select id="nCat">${['系所公告','活動訊息','展覽','獲獎','招生','法規與表格'].map(x=>`<option ${x===n.cat?'selected':''}>${x}</option>`).join('')}</select><span class="hint">${needsReview(n.cat,n)?'這則要經系主任審核才會上線。':'這個分類可直接發布。'}</span>${admFlag(n)?'<div class="fc">內容提到招生或法規相關字詞，這則會改為送審。如果判斷錯了，審核者一鍵就能通過。</div>':''}</div>
+      <div class="field"><label for="nDate">發布日期</label><input id="nDate" type="date" value="${n.date}"><span class="hint">填未來的日期就是排程發布。</span></div>
+    </div>
+    <div class="field" id="f-title"><label for="nTitle">標題 <span class="req">*</span></label><input id="nTitle" value="${esc(n.title)}" placeholder="例：2026 畢業展「重量」12 月 6 日開幕">${cm('title')}</div>
+    <div class="field"><label for="nSum">一句話摘要</label><input id="nSum" value="${esc(n.summary)}" placeholder="誰、什麼時候、在哪裡、做什麼"><span class="hint">會顯示在列表與搜尋結果，也讓 AI 搜尋引擎容易正確引用。</span></div>
+    <div class="field" id="f-body"><label for="nBody">內文 <span class="req">*</span></label><textarea id="nBody" placeholder="照一般文章寫就好">${esc(n.body)}</textarea>${cm('body')}</div>
+    <div class="field"><label>照片</label>
+      <div class="thumbs">${n.photos.map((p,i)=>`<div class="stack" style="gap:4px;width:180px"><div class="thumb">活動照 ${i+1}</div><input aria-label="照片 ${i+1} 的文字說明" data-alt="${i}" value="${esc(p.alt)}" placeholder="文字說明（必填）" style="border:1px solid ${p.alt?'var(--line)':'var(--bad)'};border-radius:6px;padding:4px 6px;font-size:13px"></div>`).join('')}</div>
+      <div class="row"><button class="btn sm" data-act="addPhotos">加入照片</button><span class="hint">照片會存進圖片庫，不算作品。每張要有一句文字說明，給看不到圖片的讀者和搜尋引擎。</span></div></div>
+    <div class="field"><label class="chk" style="font-weight:500"><input type="checkbox" id="nPin" ${n.pin?'checked':''}> 置頂在消息列表最上面</label>
+      ${n.pin?`<div class="row"><label for="nPinUntil" class="mini">置頂到</label><input id="nPinUntil" type="date" value="${n.pinUntil}" style="max-width:180px"></div><span class="hint">到期自動取消置頂。目前已有 ${pinned} 則置頂，最多 3 則。</span>${pinned>=3?'<div class="fc">已有 3 則置頂，請先取消一則，或不要置頂。</div>':''}`:''}</div>
+    <div class="field"><label>關聯作品（選填）</label>
+      <div class="thumbs" id="nWorks">${n.works.map(id=>{const w=Wk(id);return `<div class="pill p-info">${esc(w.title)}・${creatorsText(w)} <button class="btn sm ghost" data-act="unlinkWork" data-id="${id}" aria-label="移除">✕</button></div>`}).join('')||'<span class="hint">沒有也沒關係。加了，文章底下會出現作品卡片並連到作品頁。</span>'}</div>
+      <div class="row"><input id="wSearch" placeholder="輸入作品名或創作者，例：城市" style="max-width:280px;border:1px solid var(--line);border-radius:6px;padding:6px 9px"><button class="btn sm" data-act="searchWork">搜尋</button></div>
+      <div id="wResults"></div></div>
+  </div>
+  <div class="aside"><div class="card stack">
+    <div><span class="mini">狀態</span><br>${pillStatus(n.status)}</div>
+    <button class="btn" data-act="previewNews">預覽（手機／電腦）</button>
+    <button class="btn" data-act="saveNews">存草稿</button>
+    ${needsReview(n.cat,n)?`<button class="btn pri" data-act="submitNews">${n.status==='退回修改'?'重新送審':'送審'}</button><span class="mini">送出後由系主任審核，結果會寄到你的學校信箱。</span>`
+      :`<button class="btn pri" data-act="publishNews">${n.date>today?'排程發布':'發布'}</button><span class="mini">發布後約 3 分鐘出現在網站上，完成或失敗都會通知你。發錯可以在發布紀錄回復。</span>`}
+  </div></div></div>`;
+}
+
+/* ----- 作品列表 ----- */
+VIEWS.works = ()=>{
+  const f=S.wf||{q:'',lv:'',rt:''};
+  let list=S.works.filter(w=>(!f.q||(w.title+creatorsText(w)+w.id).includes(f.q))&&(!f.lv||w.level===f.lv)&&(!f.rt||rightsSummary(w)===f.rt));
+  return `<div class="row" style="justify-content:space-between"><div><h1>作品</h1><p class="sub">每件作品只在這裡建檔一次；官網與典藏都引用同一筆。</p></div>
+  ${can('works')?`<div class="row"><button class="btn" data-go="import">批次匯入</button><button class="btn pri" data-go="work-new">新增一件作品</button></div>`:''}</div>
+  <div class="row" style="margin-bottom:10px"><input id="wfq" placeholder="搜尋名稱、創作者、編號" value="${esc(f.q)}" style="border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:0;flex:1;max-width:300px">
+   <select id="wflv" aria-label="完整度"><option value="">全部完整度</option>${['基本資料','著錄中','著錄完成','已收錄典藏'].map(x=>`<option ${f.lv===x?'selected':''}>${x}</option>`).join('')}</select>
+   <select id="wfrt" aria-label="授權"><option value="">全部授權狀態</option>${['已同意','部分同意','待確認'].map(x=>`<option ${f.rt===x?'selected':''}>${x}</option>`).join('')}</select>
+   <button class="btn sm" data-act="wfilter">篩選</button></div>
+  <div class="tw"><table><thead><tr><th>編號</th><th>作品</th><th>創作者</th><th>完整度</th><th>授權</th><th>公開程度</th><th>狀態</th></tr></thead><tbody>
+  ${list.map(w=>`<tr class="click" data-go="work:${w.id}"><td class="id">${w.id}</td><td>${esc(w.title)}</td><td>${creatorsText(w,true)}</td><td>${pillLevel(w.level)}</td><td>${pillRights(w)}</td><td>${w.pub}</td><td>${pillStatus(w.status)}</td></tr>`).join('')||'<tr><td colspan="7">找不到符合的作品。</td></tr>'}
+  </tbody></table></div><p class="mini">完整度「基本資料」就能出現在官網；「已收錄典藏」才會列入 /collections 搜尋。</p>`;
+};
+
+/* ----- 作品編輯 ----- */
+function completeness(w){
+  const imgOk = w.images>0 && Array.from({length:w.images},(_,i)=>((w.imgMeta&&w.imgMeta[i]||{}).alt)||w.photog).every(Boolean);
+  const basic=[['作品名稱',w.title],['創作者',w.creators.length],['年份',w.year],['媒材',w.medium],['至少一張圖',w.images>0],['圖片文字說明',imgOk]];
+  const cat=[['尺寸',w.dims],['版次／件數',w.edition],['作品說明（中）',w.desc],['作品說明（英）',w.descEn],['關鍵字',w.keywords],['現址',w.location]];
+  return {basic,cat,b:basic.filter(x=>x[1]).length,c:cat.filter(x=>x[1]).length};
+}
+function initWorkNew(param){
+  const req=S.requests.find(q=>q.id===param);
+  const w={id:'w-000'+(S.nextWork++),title:req?req.title:'',titleEn:'',creators:[],year:'',medium:'',exh:'',images:0,status:'草稿',level:'基本資料',dims:'',edition:'',desc:'',descEn:'',keywords:'',location:'',pub:'僅列目錄',rights:[],comments:{},photog:'',promo:'',history:[],fromReq:req?req.id:null};
+  S.works.unshift(w); return w.id;
+}
+VIEWS.work = ()=>{
+  const w=Wk(S.param); if(!w) return '<p>找不到作品。</p>';
+  const cp=completeness(w); const t=S.tab;
+  const editable = can('works') || (can('works-catalog') && t!=='rights' && t!=='promo');
+  const ro = !editable || w.status==='待審核';
+  const tabs=[['basic','基本資料'],['promo','官網展示'],['catalog','典藏著錄'],['rights','授權']];
+  const lockTab = k => (can('works-catalog')&&(k==='rights'||k==='promo'))?' <span class="lock">（唯讀）</span>':'';
+  const cm=k=>w.comments[k]?`<div class="cm">審核意見：${esc(w.comments[k])}</div>`:'';
+  const dis = ro?'disabled':'';
+  let body='';
+  if(t==='basic') body=`<div class="grid-form">
+    <div class="field ${!w.title?'err':''}"><label for="w_title">作品名稱（中） <span class="req">*</span></label><input id="w_title" data-w="title" value="${esc(w.title)}" ${dis}>${cm('title')}</div>
+    <div class="field"><label for="w_titleEn">作品名稱（英）</label><input id="w_titleEn" data-w="titleEn" value="${esc(w.titleEn)}" ${dis}><span class="hint">可以之後再補，英文頁會先顯示中文並標示翻譯中。</span>${cm('titleEn')}</div>
+    <div class="field"><label for="w_year">年份 <span class="req">*</span></label><input id="w_year" data-w="year" value="${esc(w.year)}" placeholder="2025、2019–2021 或 約 1990" ${dis}>${cm('year')}</div>
+    <div class="field"><label for="w_medium">媒材 <span class="req">*</span></label><select id="w_medium" data-w="medium" ${dis}><option value="">請選擇</option>${MEDIA.map(m=>`<option ${m===w.medium?'selected':''}>${m}</option>`).join('')}</select><span class="hint">選單找不到時，寫在備註，由管理者新增詞彙。</span>${cm('medium')}</div>
+    <div class="field"><label for="w_exh">展覽</label><select id="w_exh" data-w="exh" ${dis}><option value="">無</option>${S.exhs.map(e=>`<option value="${e.id}" ${e.id===w.exh?'selected':''}>${esc(e.name)}</option>`).join('')}</select></div>
+    </div>
+    <h2>創作者 <span class="req">*</span></h2>${cm('creators')}
+    <div class="tw"><table><thead><tr><th>順序</th><th>人物</th><th>角色</th><th>身分</th><th></th></tr></thead><tbody>
+    ${w.creators.map((c,i)=>{const p=P(c.pid);return `<tr><td>${i+1}</td><td><a href="#" data-go="person:${p.id}">${esc(p.name)}</a></td><td><select data-crole="${i}" aria-label="角色" ${dis}>${['創作者','指導老師','協力'].map(x=>`<option ${x===c.role?'selected':''}>${x}</option>`).join('')}</select></td><td>${p.kind}・${esc(p.post)}</td><td>${ro?'':`<button class="btn sm ghost" data-act="cUp" data-i="${i}" aria-label="往上">↑</button><button class="btn sm ghost" data-act="cDel" data-i="${i}" aria-label="移除">✕</button>`}</td></tr>`}).join('')||'<tr><td colspan="5" class="mini">還沒有創作者。</td></tr>'}
+    </tbody></table></div>
+    ${ro?'':`<div class="row" style="margin-top:8px"><input id="pSearch" placeholder="輸入姓名，例：許" style="border:1px solid var(--line);border-radius:6px;padding:6px 9px;max-width:200px"><button class="btn sm" data-act="pSearch">找人</button><span class="mini">多人共同完成就都選「創作者」，用順序決定名字先後。「指導老師」「協力」會列在作品頁，但不需要他們的授權。</span></div><div id="pResults"></div>`}
+    <h2>圖片</h2><div class="thumbs">${Array.from({length:w.images},(_,i)=>`<div class="stack" style="gap:4px;width:200px"><div class="thumb" style="width:100%">圖 ${i+1}${i===0?'（主圖）':''}</div><input aria-label="圖 ${i+1} 攝影者" placeholder="攝影者" value="${esc((w.imgMeta&&w.imgMeta[i]||{}).ph||w.photog||'')}" data-img="${i}" data-f="ph" ${dis} style="border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:13px"><input aria-label="圖 ${i+1} 文字說明" placeholder="文字說明（必填）" value="${esc((w.imgMeta&&w.imgMeta[i]||{}).alt||(w.photog?w.title+'，'+creatorsText(w)+'，'+w.medium:''))}" data-img="${i}" data-f="alt" ${dis} style="border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:13px"></div>`).join('')||'<span class="mini">還沒有圖片。</span>'}</div>
+    ${ro?'':`<div class="row" style="margin-top:8px"><button class="btn sm" data-act="addImg">上傳圖片</button><span class="mini">每張要填攝影者與文字說明。</span></div>`}`;
+  if(t==='promo') body=`<div class="field"><label for="w_promo">官網介紹短文</label><textarea id="w_promo" data-w="promo" ${dis}>${esc(w.promo)}</textarea><span class="hint">給一般讀者看的一兩句話，可以用在首頁精選或老師頁。和「典藏著錄」的正式作品說明分開。</span></div>
+    <div class="field"><label><input type="checkbox" ${w.featured?'checked':''} data-wck="featured" ${dis}> 可放進首頁「精選作品」</label></div>
+    <h2>出現在哪裡</h2><ul class="mini"><li>作品頁 /works/${w.id}/（固定網址）</li>${w.creators.map(c=>`<li>${esc(P(c.pid).name)} 的人物頁（自動）</li>`).join('')}${w.exh?`<li>展覽頁：${esc(E(w.exh).name)}（自動）</li>`:''}${S.news.filter(n=>n.works.includes(w.id)).map(n=>`<li>消息：${esc(n.title)}</li>`).join('')}${w.level==='已收錄典藏'?'<li>/collections 典藏搜尋</li>':''}</ul>`;
+  if(t==='catalog') body=`<div class="banner b-info">這些欄位補齊、標記「著錄完成」並通過典藏審核後，作品頁會多出完整資料，並列入 /collections。網址不變。</div><div class="grid-form">
+    <div class="field"><label for="w_dims">尺寸（高×寬×深）</label><input id="w_dims" data-w="dims" value="${esc(w.dims)}" placeholder="86 × 40 × 38 cm" ${dis}>${cm('dims')}</div>
+    <div class="field"><label for="w_edition">版次／件數</label><input id="w_edition" data-w="edition" value="${esc(w.edition)}" placeholder="3/5、單件、一組 4 件" ${dis}></div>
+    <div class="field"><label for="w_location">現址／收藏單位 <span class="pill p-mute">可選擇不對外</span></label><input id="w_location" data-w="location" value="${esc(w.location)}" ${dis}></div>
+    <div class="field"><label for="w_kw">關鍵字</label><input id="w_kw" data-w="keywords" value="${esc(w.keywords)}" placeholder="用頓號分開" ${dis}></div></div>
+    <div class="field"><label for="w_desc">作品說明（中）</label><textarea id="w_desc" data-w="desc" ${dis}>${esc(w.desc)}</textarea>${cm('desc')}</div>
+    <div class="field"><label for="w_descEn">作品說明（英）</label><textarea id="w_descEn" data-w="descEn" ${dis}>${esc(w.descEn)}</textarea><span class="hint">可以先空著，標示「待翻譯」也能收錄。</span></div>
+    <div class="field"><label for="w_src">資料來源與建檔備註 <span class="pill p-mute">僅後台</span></label><input id="w_src" data-w="src" value="${esc(w.src||'')}" placeholder="例：尺寸由作者提供，未實測" ${dis}></div>`;
+  if(t==='rights'){
+    const creators=w.creators.filter(c=>c.role==='創作者');
+    const sum=rightsSummary(w); const sug = sum==='已同意'?'完整公開':(sum==='有人不同意'?'暫不公開':'僅列目錄'); if(!w.pubManual) w.pub=sug;
+    body=`<p class="sub">每位創作者各一列。指導老師、協力者不需要授權。攝影者授權記在每張圖片上。授權書含簽名與聯絡資料，<b>只存在後台</b>，發布時系統會攔下，不會出現在網站。</p>
+    <div class="tw"><table><thead><tr><th>創作者</th><th>授權狀態</th><th>授權書</th><th>下次跟進</th></tr></thead><tbody>
+    ${creators.map(c=>{const r=w.rights.find(x=>x.pid===c.pid)||{pid:c.pid,state:'待確認'}; if(!w.rights.includes(r)) w.rights.push(r); return `<tr><td>${esc(P(c.pid).name)}（${c.role}）</td><td><select data-rstate="${c.pid}" aria-label="授權狀態" ${dis}>${['已同意','待確認','無法聯絡','不同意'].map(x=>`<option ${x===r.state?'selected':''}>${x}</option>`).join('')}</select></td><td>${r.state==='已同意'?'<span class="mini">授權書.pdf（僅後台）</span>':(ro?'—':`<button class="btn sm" data-act="gotForm" data-pid="${c.pid}">收到授權書，上傳</button>`)}</td><td class="id">${r.state==='已同意'?'—':(r.next||'2026-12-11')}</td></tr>`}).join('')}
+    </tbody></table></div>
+    <div class="row" style="margin-top:10px"><span class="mini">授權範圍：</span>${['官網展示','典藏資料庫','印刷與出版'].map((x,i)=>`<label class="chk"><input type="checkbox" ${i<2?'checked':''} ${dis}> ${x}</label>`).join('')}<span class="mini">期限：</span><select aria-label="授權期限" ${dis}><option>不限期</option><option>到 2031 年</option></select></div>
+    <p class="mini">彙整規則：全部已同意＝已同意；任何人不同意＝建議暫不公開；其他情況＝部分同意，建議僅列目錄。</p>
+    <div class="banner ${sum==='已同意'?'b-ok':'b-warn'}" style="margin-top:12px"><b>整件作品：${sum}。</b>${sum!=='已同意'?' 還差：'+rightsNeed(w).filter(r=>r.state!=='已同意').map(r=>esc(P(r.pid).name)+'（'+r.state+'）').join('、')+'。':''} 建議公開程度：<b>${sug}</b>。${sum!=='已同意'?'授權齊了之前，網站只顯示文字和小圖。':''}</div>
+    <div class="field" style="max-width:320px"><label for="w_pub">公開程度</label><select id="w_pub" data-w="pub" ${dis}>${['完整公開','僅列目錄','暫不公開'].map(x=>`<option ${x===w.pub?'selected':''}>${x}</option>`).join('')}</select>
+    ${w.pub!==sug?`<div class="fc">目前設定和建議不同。送審時審核者會看到這個提醒。</div>`:''}<span class="hint">${w.pubManual?'你手動設定過公開程度。':'公開程度會跟著授權狀態自動調整，需要時可以手動改。'}按右邊「預覽」可以看到網站上的樣子。</span></div>`;
+  }
+  const roBanner = (!can('works')&&!can('works-catalog'))?`<div class="banner b-info">你的身分只能查看作品。要修改，請按「請典藏助理修改」留言給李佳穎。<button class="btn sm" data-act="askEdit">請典藏助理修改</button></div>`:(can('works-catalog')&&(t==='rights'||t==='promo')?`<div class="banner b-info">這個分頁只有典藏助理能修改。</div>`:'');
+  const lockBanner = w.lock?`<div class="banner b-warn">${esc(w.lock)}正在編輯這筆（12 分鐘前開啟）。你可以先看，要修改請等對方存檔，或聯絡對方。</div>`:'';
+  const ret = w.status==='退回修改'?`<div class="banner b-bad"><b>${esc(w.returnBy||'審核者')}退回：</b>${esc(w.returnNote||'')}　有意見的欄位旁會顯示黃色框。${Object.keys(w.comments).length?'有意見的分頁：'+[...new Set(Object.keys(w.comments).map(k=>fieldTab(k)))].join('、'):''}</div>`:'';
+  const live = `<div class="banner b-info" id="liveBanner" ${w.live&&w.status!=='待審核'?'':'hidden'}>網站上仍顯示目前的版本；這次修改上線（或審核通過）後才會替換。<button class="btn sm" data-act="discardDraft">放棄這次修改</button></div>`;
+  const pend = w.status==='待審核'?`<div class="banner b-info">已送審，等待${w.reviewScope==='coll'?'典藏審核（林素真老師）':'網站審核（吳文正主任）'}。送審中不能修改；需要改請按「撤回送審」。</div>`:'';
+  return `<p class="mini"><a href="#" data-go="works">作品</a> › <span class="id">${w.id}</span></p>
+  <div class="row" style="justify-content:space-between"><h1>${esc(w.title||'（未命名作品）')}</h1><div class="row" id="wPills">${pillStatus(w.status)} ${pillLevel(w.level)}</div></div>
+  ${roBanner}${lockBanner}${ret}${pend}${live}${w.status==='已下架'?`<div class="banner b-bad"><b>已下架。</b>網站顯示「此作品資料已不公開」${w.hideName!==false?'，不顯示名稱與姓名':''}；人物頁與展覽頁也不再列出這件作品。原因：${esc(w.tdWhy||'')}。${can('works')?'要重新上架，需修改公開程度並送典藏審核。':''}</div>`:''}
+  <div class="editor"><div class="card"><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" class="${t===k?'on':''}">${l}${lockTab(k)}${Object.keys(w.comments).some(f=>fieldTab(f)===l)?' <span class="cnt">!</span>':''}</button>`).join('')}</div>${body}</div>
+  <div class="aside"><div class="card stack" id="wAside">${workAside(w,t,ro)}  </div></div></div>`;
+};
+function workAside(w,t,ro){ const cp=completeness(w); return `
+    <div><span class="mini">固定網址</span><br><span class="id">/works/${w.id}/</span></div>
+    <div><span class="mini">上官網需要的基本資料 ${cp.b}/${cp.basic.length}</span><div class="meter"><i style="width:${cp.b/cp.basic.length*100}%"></i></div>
+    ${cp.basic.filter(x=>!x[1]).map(x=>`<div class="mini">・缺 ${x[0]}</div>`).join('')}</div>
+    <div><span class="mini">典藏著錄 ${cp.c}/${cp.cat.length}</span><div class="meter"><i style="width:${cp.c/cp.cat.length*100}%;background:var(--ok)"></i></div></div>
+    <div><span class="mini">授權</span> ${pillRights(w)}　<span class="mini">公開</span> ${w.pub}</div>
+    <button class="btn" data-act="previewWork">預覽網站上的樣子</button>
+    ${w.status==='待審核'?(can('works')?`<button class="btn" data-act="withdraw">撤回送審</button>`:''):(ro||w.status==='已下架'?'':actionBlock(w,t))}
+    ${['已上線','修改中'].includes(w.status)&&(can('review-coll')||can('works'))?`<button class="btn badb sm" data-act="takedown">緊急下架</button>`:''}
+    ${w.status==='草稿'&&can('works')?`<button class="btn ghost sm" data-act="delDraft">刪除草稿</button><span class="mini">從未上線的草稿可以刪除。</span>`:''}
+`; }
+function actionBlock(w,t){
+  const quick = S.tiered&&w.status==='修改中'&&isMinor(w)&&can('works');
+  const changedSome = w.changedKeys&&w.changedKeys.size;
+  let main='', note='';
+  if(!can('works')){ main=`<button class="btn pri" data-act="saveWork">存檔</button>`; note='工讀生存檔後，由典藏助理檢查並送審。'; }
+  else if(quick){ main=`<button class="btn pri" data-act="quickLive">直接上線</button>`; note='這次只改了尺寸、英文、關鍵字這類小地方，按下後約 3 分鐘上線，審核者每週抽查。'; }
+  else if(w.status==='已上線'&&!changedSome){ main=''; note='目前沒有修改。改了欄位後，這裡會告訴你要直接上線還是送審。'; }
+  else { main=`<button class="btn pri" data-act="submitWork">${w.status==='退回修改'?'重新送審':'送審'}</button>`; note=submitHint(w)+(S.tiered&&w.status==='修改中'&&changedSome?' 這次改到的欄位需要事前審核。':''); }
+  return `${main}<span class="mini">${note}</span>
+    ${(t==='catalog'||w.level==='著錄中')&&!['已收錄典藏','著錄完成'].includes(w.level)?`<button class="btn" data-act="markCatalog">標記著錄完成</button>`:''}
+    ${S.catalogQueue?`<button class="btn" data-act="saveNext">存檔並下一筆</button>`:''}
+    ${can('works')?`<button class="btn ghost" data-act="saveWork">只存檔，先不送出</button>`:''}`;
+}
+function fieldTab(k){return ({title:'基本資料',titleEn:'基本資料',year:'基本資料',medium:'基本資料',creators:'基本資料',dims:'典藏著錄',desc:'典藏著錄',descEn:'典藏著錄',pub:'授權'})[k]||'基本資料'}
+function submitHint(w){ const coll = ['著錄中','著錄完成','已收錄典藏'].includes(w.level)||w.changedGroups?.has?.('coll'); return coll?'會送給典藏審核（林素真老師），通常兩週內處理。':'會送給網站審核（吳文正主任），通常一週內處理。'; }
+
+/* ----- 著錄工作清單 ----- */
+VIEWS.catalog = ()=>{
+  const list=S.works.filter(w=>['基本資料','著錄中'].includes(w.level)&&w.status!=='待審核');
+  return `<h1>著錄工作清單</h1><p class="sub">只列還沒補完典藏著錄的作品。缺最多的排前面。按「從第一筆開始」會一件接一件打開。</p>
+  <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="startQueue">從第一筆開始</button><span class="mini">共 ${list.length} 件</span></div>
+  <div class="tw"><table><thead><tr><th>編號</th><th>作品</th><th>創作者</th><th>展覽</th><th>著錄</th><th>缺</th></tr></thead><tbody>
+  ${list.map(w=>{const c=completeness(w);return `<tr class="click" data-go="work:${w.id}" data-tab2="catalog"><td class="id">${w.id}</td><td>${esc(w.title)}</td><td>${creatorsText(w)}</td><td>${w.exh?esc(E(w.exh).name):'—'}</td><td>${c.c}/${c.cat.length}</td><td class="mini">${c.cat.filter(x=>!x[1]).map(x=>x[0]).join('、')}</td></tr>`}).join('')}
+  </tbody></table></div>
+  ${can('works')?`<h2>可以送典藏審核</h2><p class="mini">${S.works.filter(w=>w.level==='著錄完成'&&w.status!=='待審核').length} 件已標記著錄完成、尚未送審。</p><button class="btn" data-act="submitCatalogBatch">整批送典藏審核</button>`:''}`;
+};
+
+/* ----- 批次匯入 ----- */
+const IMPORT_STEPS=['選展覽','下載範本','上傳 Excel','檢查與修正','建立草稿','配對圖片','送審'];
+VIEWS.import = ()=>{
+  const st=S.importState||{step:0};
+  const steps=`<ol class="steps">${IMPORT_STEPS.map((s,i)=>`<li class="${i<st.step?'done':(i===st.step?'on':'')}">${i+1}. ${s}</li>`).join('')}</ol>`;
+  let body='';
+  if(st.step===0) body=`<div class="card stack"><p>這一批作品屬於哪個展覽？選了之後，每一列都會自動帶入這個展覽。</p>
+    <div class="field" style="max-width:420px"><label for="impExh">展覽</label><select id="impExh"><option value="">請選擇</option>${S.exhs.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}<option value="new">＋ 新增展覽：2026 雕塑學系畢業展「餘溫」</option></select></div>
+    <div class="field" style="max-width:260px"><label for="impOpen">開幕日期</label><input id="impOpen" type="date" value="2026-12-06"><span class="hint">之後會用來預設作品的上線時間。</span></div>
+    <div><button class="btn pri" data-act="impNext0">下一步</button></div></div>`;
+  if(st.step===1) body=`<div class="card stack"><p>下載範本，交給負責的同學或助教填寫。範本已鎖好欄位與媒材選單，填錯的機會比較少。</p>
+    <div class="tw"><table><thead><tr><th>暫用序號</th><th>作品名稱</th><th>創作者（多人用頓號）</th><th>角色</th><th>年份</th><th>媒材</th><th>授權（已簽／未簽）</th></tr></thead><tbody><tr><td>017</td><td>餘溫</td><td>鄭婷</td><td>創作者</td><td>2026</td><td>陶</td><td>已簽</td></tr></tbody></table></div>
+    <p class="mini">暫用序號會用在圖檔命名，例如 017-1.jpg、017-2.jpg，不需要先知道作品編號。授權欄可以直接對照畢業展報名時的學校表單。</p>
+    <div class="row"><button class="btn" data-act="impDl">下載範本.xlsx</button><button class="btn pri" data-act="impNext1">已經填好了，下一步</button></div></div>`;
+  if(st.step===2) body=`<div class="card stack"><p>上傳填好的 Excel。這一步不會建立任何資料，只做檢查。</p><div class="row"><button class="btn pri" data-act="impUpload">選擇檔案：畢業展作品清單.xlsx（示範）</button></div></div>`;
+  if(st.step===3){ const iss=st.issues; const open=iss.filter(i=>!i.fixed).length;
+    body=`<div class="card stack"><div class="banner ${open?'b-warn':'b-ok'}">共 60 列。${60-iss.length} 列沒有問題；${iss.length} 列需要確認，還剩 <b>${open}</b> 列。全部處理完才能建立草稿。</div>
+    <div class="tw"><table><thead><tr><th>列</th><th>內容</th><th>問題</th><th>處理</th></tr></thead><tbody>
+    ${iss.map((i,k)=>`<tr><td class="id">${i.row}</td><td>${esc(i.text)}</td><td>${esc(i.msg)}</td><td>${i.fixed?`<span class="pill p-ok">${esc(i.fixed)}</span> <button class="btn sm ghost" data-act="impUndo" data-k="${k}">改選</button>`:(i.info?`<div class="mini" style="margin-bottom:4px">${i.info}</div>`:'')+i.opts.map(o=>`<button class="btn sm" data-act="impFix" data-k="${k}" data-o="${esc(o)}">${esc(o)}</button>`).join(' ')}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${iss.some(i=>i.type==='newperson'&&!i.fixed)?`<div><button class="btn sm" data-act="impFixAllPeople">把找不到的 ${iss.filter(i=>i.type==='newperson'&&!i.fixed).length} 位都新增為「學生，2026 畢業」</button></div>`:''}
+    <div class="row"><button class="btn pri" data-act="impCreate" ${open?'disabled':''}>建立 60 筆作品草稿</button><button class="btn ghost" data-act="impBack">重新上傳</button></div><p class="mini">修改 Excel 後重新上傳，系統依暫用序號更新同一筆，不會重複建立。</p></div>`;}
+  if(st.step===4||st.step===5){ const m=st.match||{ok:0,miss:[]};
+    body=`<div class="card stack"><div class="banner b-ok">已建立 60 筆草稿，編號 <span class="id">w-000${st.from}</span> 到 <span class="id">w-000${st.from+59}</span>。授權未簽的 ${st.unsigned} 件，公開程度已自動設為「僅列目錄」。</div>
+    <p>接著上傳整個圖片資料夾。系統依檔名開頭的暫用序號（或作品編號）自動放進對應作品。</p>
+    ${st.step===4?`<div><button class="btn pri" data-act="impImgs">選擇資料夾：畢業展照片（示範，182 張）</button></div>`:
+    `<div class="banner ${m.miss.length?'b-warn':'b-ok'}">配對成功 ${m.ok} 張。${m.miss.length?`有 ${m.miss.length} 張對不到：`:'全部配對成功。'}</div>
+     ${m.miss.length?`<div class="tw"><table><thead><tr><th>檔名</th><th>原因</th><th>處理</th></tr></thead><tbody>${m.miss.map((x,k)=>`<tr><td class="id">${x.f}</td><td>${x.why}</td><td>${x.done?`<span class="pill p-ok">${x.done}</span>`:`<button class="btn sm" data-act="imgFix" data-k="${k}">${x.fix}</button>`}</td></tr>`).join('')}</tbody></table></div>`:''}
+     <p class="mini">檔名「-1」的圖是主圖，之後可以在作品頁拖曳調整。iPhone 照片格式、轉錯方向的照片會自動轉正並轉成網頁格式。圖片的文字說明先自動填成「作品名，創作者，媒材」，審核時會一併檢查。攝影者預設為範本裡填的名字。</p>
+     <div><button class="btn pri" data-act="impToSubmit" ${m.miss.some(x=>!x.done)?'disabled':''}>下一步：送審</button></div>`}</div>`;}
+  if(st.step===6) body=`<div class="card stack"><p>60 件作品都有基本資料，可以送審上官網。尺寸、說明等典藏著錄之後再補，不影響這次上線。</p>
+    <div class="field" style="max-width:320px"><label for="impWhen">希望上線時間</label><input id="impWhen" type="datetime-local" value="${st.open||'2026-12-06'}T10:00"><span class="hint">已依開幕日期（${st.open||'2026-12-06'}）預設為當天上午 10 點，可以修改。審核通過後會在這個時間自動上線。</span></div>
+    <div class="row"><button class="btn pri" data-act="impSubmit">整批送審（60 件）</button></div></div>`;
+  if(st.step===7) body=`<div class="banner b-ok">已整批送審。吳文正主任會收到通知；通過後於 ${st.when.replace('T',' ')} 自動上線。之後要補著錄，到「著錄工作清單」。</div><button class="btn" data-act="impReset">再匯入一批</button>`;
+  return `<h1>批次匯入作品</h1><p class="sub">展覽結束後，一次建立整批作品的基本資料。</p>${steps}${body}`;
+};
+
+/* ----- 審核 ----- */
+function reviewItems(){
+  const items=[];
+  if(can('review-web')){ S.news.filter(n=>n.status==='待審核').forEach(n=>items.push({type:'news',id:n.id,title:n.title,what:'消息・'+n.cat,submittedAt:n.submittedAt||today,by:ROLES[n.by].name}));
+    S.people.filter(p=>p.pending).forEach(p=>items.push({type:'person',id:p.id,title:p.name+'：'+p.pending.summary,what:'人物',submittedAt:today,by:'陳怡君'}));
+    S.works.filter(w=>w.status==='待審核'&&w.reviewScope==='web').forEach(w=>items.push({type:'work',id:w.id,title:w.title,what:'作品・基本資料',submittedAt:w.submittedAt||today,by:ROLES[w.submittedBy||'coll'].name,batch:w.batch}));
+  }
+  if(can('review-coll')) S.works.filter(w=>w.status==='待審核'&&w.reviewScope==='coll').forEach(w=>items.push({type:'work',id:w.id,title:w.title,what:'作品・典藏著錄',submittedAt:w.submittedAt||today,by:ROLES[w.submittedBy||'coll'].name}));
+  return items;
+}
+VIEWS.review = ()=>{
+  const items=reviewItems(); const batches={};
+  const singles=items.filter(i=>{ if(i.batch){(batches[i.batch]=batches[i.batch]||[]).push(i);return false} return true});
+  return `<h1>待我審核</h1><p class="sub">${R().title}。最舊的排前面。點一筆進去看預覽與修改了什麼。</p>
+  ${S.batchDone?`<div class="banner b-ok">已整批通過 ${S.batchDone.n} 件，將於 ${S.batchDone.when} 自動上線。要取消，到「發布紀錄」。</div>`:''}
+  <div class="banner b-info">代理審核人：${S.role==='head'?'林素真老師':'吳文正主任'}。送出超過 3 個工作天沒處理，會自動通知代理人。自己送出的資料不能自己審，會改送代理人。</div>
+  ${Object.entries(batches).map(([b,arr])=>`<div class="card stack" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>整批送審：${esc(b.replace(/ \d+ 件$/,''))}，共 ${arr.length} 件</b><span class="mini">${arr[0].by} 送出</span></div>
+    <p class="mini">系統已檢查：必填欄位齊全、圖片都有文字說明。授權未簽的 ${S.importState?.unsigned||0} 件會以「僅列目錄」上線。這一包也包含匯入時新增的 ${S.importState?.newPeople||0} 位學生人物資料與展覽資料，一起通過或一起退回。建議抽看 5 件，沒問題再整批通過。</p>
+    <div class="row">${arr.slice(0,5).map(i=>`<button class="btn sm ${(S.viewed||[]).includes(i.id)?'p-ok':''}" data-go="review-item:${i.type}:${i.id}">${(S.viewed||[]).includes(i.id)?'✓ 已看 ':'抽看 '}${i.id}</button>`).join('')}</div>
+    <div class="row"><button class="btn pri" data-act="approveBatchAsk" data-b="${esc(b)}">整批通過（${arr.length} 件）</button><span class="mini">抽看時退回的作品會自動排除在整批之外。</span></div></div>`).join('')}
+  <div class="tw"><table><thead><tr><th>內容</th><th>種類</th><th>送審者</th><th>送出日</th></tr></thead><tbody>
+  ${singles.map(i=>`<tr class="click" data-go="review-item:${i.type}:${i.id}"><td>${esc(i.title)}</td><td>${i.what}</td><td>${i.by}</td><td class="id">${i.submittedAt}</td></tr>`).join('')||'<tr><td colspan="4" class="mini">沒有單筆待審。</td></tr>'}
+  </tbody></table></div>`;
+};
+VIEWS['review-item'] = ()=>{
+  const [type,id]=S.param.split(':');
+  let title='',preview='',diff='',checks=[];
+  if(type==='news'){const n=S.news.find(x=>x.id===id); title=n.title;
+    preview=`<div class="public"><div class="bar">scp.ntua.edu.tw/news/…（預覽）</div><div style="padding:16px"><span class="pill p-info">${n.cat}</span><h2>${esc(n.title)}</h2><p>${esc(n.body)}</p></div></div>`;
+    diff=fieldsTable([['title','標題',n.title],['body','內文',n.body],['pin','置頂',n.pin?'到 '+n.pinUntil:'否']],n.prevBody?{body:n.prevBody}:null);
+    checks=['日期、時間、地點與招生簡章一致','連結的報名表單網址正確','置頂到期日合理'];}
+  if(type==='work'){const w=Wk(id); title=w.title; S.viewed=S.viewed||[]; if(w.batch&&!S.viewed.includes(id)) S.viewed.push(id);
+    preview=publicWork(w);
+    const fields=[['title','作品名稱',w.title],['creators','創作者',creatorsText(w,true)],['year','年份',w.year],['medium','媒材',w.medium],['dims','尺寸',w.dims],['desc','作品說明（中）',w.desc],['descEn','作品說明（英）',w.descEn],['pub','公開程度',w.pub+'（授權：'+rightsSummary(w)+'）']];
+    diff=fieldsTable(fields,w.prev||null);
+    checks=['授權狀態與公開程度相符','名稱、創作者、年份、媒材、尺寸正確','圖說、攝影者、文字說明完整','沒有不宜公開的個人資料（學號、電話）'];}
+  if(type==='person'){const p=P(id); title=p.name;
+    preview=`<div class="banner b-info">${esc(p.pending.summary)}</div><ul>${p.pending.effects.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`;
+    diff=''; checks=['離職日期正確','課程與工坊的後續安排合理'];}
+  return `<p class="mini"><a href="#" data-go="review">待我審核</a> › ${esc(title)}</p><div class="row" style="justify-content:space-between"><h1>${esc(title)}</h1><button class="btn" data-go="review">← 回到待審清單</button></div>${type==='work'&&!Wk(id).prev?'<p class="mini">這是第一次送審，所以列出全部欄位。</p>':''}
+  <div class="editor"><div class="stack"><h2 style="margin:0">網站上會長這樣</h2>${preview}<h2>內容${type==='work'&&Wk(id).prev?'（只標出這次改的地方）':''}</h2>${diff}</div>
+  <div class="aside"><div class="card stack"><b>檢查清單</b>${checks.map((c,i)=>`<label class="chk"><input type="checkbox" id="ck${i}"> ${c}</label>`).join('')}
+   <div class="field"><label for="rvNote">給送審者的話（退回時必填）</label><textarea id="rvNote" placeholder="例：尺寸請再量一次，深度看起來不對"></textarea></div>
+   <span class="mini">要針對某個欄位留意見，按該欄位旁的「留意見」。</span>
+   <button class="btn pri" data-act="approve" data-t="${type}" data-id="${id}">通過</button>
+   <button class="btn badb" data-act="reject" data-t="${type}" data-id="${id}">退回修改</button>
+   <span class="mini">錯字這類小問題，你也可以直接按欄位旁的「直接改」，改完再通過，系統會留下紀錄。</span>
+  </div></div></div>`;
+};
+function fieldsTable(rows,prev){
+  return `<div class="tw"><table><tbody>${rows.map(([k,l,v])=>{const changed=prev&&prev[k]!==undefined&&prev[k]!==v;return `<tr><th>${l}${changed?' <span class="pill p-warn">已修改</span>':''}</th><td class="diff">${changed?`<del>${esc(prev[k]||'（空白）')}</del> <ins>${esc(v||'（空白）')}</ins>`:esc(v||'—')}
+  <div class="row" style="margin-top:4px"><button class="btn sm ghost" data-act="cmField" data-k="${k}">留意見</button>${k!=='pub'&&k!=='creators'?`<button class="btn sm ghost" data-act="fixField" data-k="${k}">直接改</button>`:''}</div>
+  <div class="cmbox" id="cm-${k}"><input data-cm="${k}" placeholder="這個欄位哪裡要改？" style="width:100%;border:1px solid var(--warn);border-radius:6px;padding:4px 8px;margin-top:4px"></div></td></tr>`}).join('')}</tbody></table></div>`;
+}
+function publicWork(w){
+  const full = w.pub==='完整公開'; const hide=w.pub==='暫不公開'||w.status==='已下架';
+  if(hide) return `<div class="public"><div class="bar">scp.ntua.edu.tw/works/${w.id}/</div><div style="padding:18px"><p>此作品資料已不公開。</p>${w.hideName===false?`<p class="mini">${esc(w.title)}・${creatorsText(w)}</p>`:''}<p class="mini">網址保留，避免外部連結失效。</p></div></div>`;
+  const col = w.level==='已收錄典藏'||w.level==='著錄完成';
+  return `<div class="public"><div class="bar">scp.ntua.edu.tw/works/${w.id}/</div><div class="pg"><div>${full?`<div class="img">作品主圖（共 ${w.images} 張）</div>`:`<div class="img small">小圖</div><p class="mini">創作者授權尚未齊全，暫不提供大圖。</p>`}</div>
+  <dl class="label-card"><dt>作品</dt><dd><b>${esc(w.title)}</b>${w.titleEn?'<br>'+esc(w.titleEn):''}</dd><dt>創作者</dt><dd>${creatorsText(w,true)}</dd><dt>年份</dt><dd>${esc(w.year)}</dd><dt>媒材</dt><dd>${esc(w.medium)}</dd>
+  ${col&&w.dims?`<dt>尺寸</dt><dd>${esc(w.dims)}</dd>`:''}${col&&w.edition?`<dt>版次</dt><dd>${esc(w.edition)}</dd>`:''}${w.exh?`<dt>展覽</dt><dd>${esc(E(w.exh).name)}</dd>`:''}
+  ${col&&w.desc?`<dt>說明</dt><dd>${esc(w.desc)}</dd>`:(w.promo?`<dt>介紹</dt><dd>${esc(w.promo)}</dd>`:'')}
+  ${w.level==='已收錄典藏'?'<dd><span class="pill p-ok">收錄於典藏資料庫</span></dd>':''}</dl></div></div>`;
+}
+
+/* ----- 人物 ----- */
+VIEWS.people = ()=>`<h1>人物</h1><p class="sub">老師、學生、系友、校外人士都在這裡，作品與課程都連到同一筆。</p>
+ <div class="tw"><table><thead><tr><th>姓名</th><th>身分</th><th>職稱／說明</th><th>狀態</th></tr></thead><tbody>
+ ${S.people.map(p=>`<tr class="click" data-go="person:${p.id}"><td>${esc(p.name)} <span class="mini">${esc(p.en)}</span></td><td>${p.kind}</td><td>${esc(p.post)}</td><td>${p.pending?pillStatus('待審核'):(p.status==='離職'?'<span class="pill p-mute">離職</span>':esc(p.status))}</td></tr>`).join('')}
+ </tbody></table></div>`;
+VIEWS.person = ()=>{
+  const p=P(S.param); const works=S.works.filter(w=>w.creators.some(c=>c.pid===p.id)&&w.status!=='已下架');
+  const wz=S.peopleWizard;
+  const editable = can('people');
+  let wizard='';
+  if(wz&&wz.pid===p.id){
+    wizard=`<div class="card stack" style="border-color:var(--accent)"><h2 style="margin:0">辦理離職：${esc(p.name)}</h2>
+    <div class="grid-form"><div class="field"><label for="lvType">異動類型</label><select id="lvType"><option>離職</option><option>退休</option><option>留職停薪</option><option>借調</option><option>改聘為兼任</option><option>逝世</option></select><span class="hint">退休可加「名譽教授」；逝世時頁面用語會改為「紀念」並請系主任確認措辭。</span></div>
+    <div class="field"><label for="lvDate">生效日（最後在職日）</label><input id="lvDate" type="date" value="2027-01-31"><span class="hint">審核通過後，到這一天才自動生效。</span></div></div>
+    <p class="mini">系統找到這位老師和下面這些資料有關。請逐項確認處理方式：</p>
+    <div class="tw"><table><thead><tr><th>相關資料</th><th>處理方式</th></tr></thead><tbody>
+    <tr><td>師資頁「專任師資」</td><td>自動移到「歷任師資」，標示任期 ${p.since}–2027</td></tr>
+    <tr><td>個人頁 /people/${p.id}/</td><td><select id="lvPage"><option>保留，標示「曾任」</option><option>下架（老師要求不公開時）</option></select></td></tr>
+    <tr><td>作品 ${works.length} 件</td><td>保留掛名，不受影響</td></tr>
+    ${p.courses.map((c,i)=>`<tr><td>課程「${esc(c)}」</td><td><select data-lvc="${i}"><option>之後再指定授課老師（列入待辦）</option><option>改由 劉雅文 授課</option><option>改由 周子傑 授課</option><option>這門課停開</option></select></td></tr>`).join('')}
+    ${p.workshop?`<tr><td>${esc(p.workshop)}負責人</td><td><select id="lvWs"><option value="">請選擇新負責人（必填）</option><option>劉雅文</option><option>周子傑</option><option>暫由系辦代理</option></select></td></tr>`:''}
+    <tr><td>校內電話、研究室、信箱</td><td>自動從網站移除（後台保留）</td></tr>
+    <tr><td>新聞與舊消息</td><td>不變（歷史紀錄）</td></tr></tbody></table></div><p class="mini">這些變更是同一包，系主任一起通過或一起退回，不會只改一半。</p>
+    <div class="row"><button class="btn pri" data-act="lvSubmit">送審</button><button class="btn ghost" data-act="lvCancel">取消</button><span class="mini">系主任通過後，於生效日自動更新網站。</span></div></div>`;
+  }
+  return `<p class="mini"><a href="#" data-go="people">人物</a> › ${esc(p.name)}</p>
+  <div class="row" style="justify-content:space-between"><h1>${esc(p.name)} <span class="mini">${esc(p.en)}</span></h1>
+  ${editable&&p.kind==='教師'&&p.status==='在職'&&!p.pending&&!wz?`<div class="row"><button class="btn" data-act="lvStart">辦理離職或退休</button><button class="btn">變更職稱</button></div>`:''}</div>
+  ${p.pending?`<div class="banner b-info">已送審：${esc(p.pending.summary)}。等待系主任審核。</div>`:''}
+  ${p.status==='離職'?`<div class="banner b-ok">已離職，網站上列在「歷任師資」。${p.pendingCourse?'還有課程未指定授課老師。':''}</div>`:''}
+  ${wizard}
+  <div class="grid2" style="margin-top:12px"><div class="card"><b>基本資料</b><p class="mini">身分：${p.kind}・${esc(p.post)}<br>狀態：${esc(p.status)}${p.courses.length?'<br>授課：'+p.courses.map(esc).join('、'):''}${p.workshop?'<br>工坊：'+esc(p.workshop):''}</p></div>
+  <div class="card"><b>作品（自動列出）</b><ul class="mini">${works.map(w=>`<li><a href="#" data-go="work:${w.id}">${esc(w.title)}</a>（${w.creators.find(c=>c.pid===p.id).role}）</li>`).join('')||'<li>無</li>'}</ul></div></div>`;
+};
+
+/* ----- 授權追蹤 ----- */
+VIEWS.rights = ()=>{
+  const rows=[]; S.works.forEach(w=>{ if(w.revoked) return; rightsNeed(w).forEach(r=>{ if(r.state!=='已同意') rows.push({w,r}) }) });
+  return `<h1>授權追蹤</h1><p class="sub">還沒取得授權的人，依下次跟進日排序。授權書紙本或學校表單回覆，收到後在作品的「授權」分頁上傳。</p>
+  <div class="tw"><table><thead><tr><th>作品</th><th>創作者</th><th>狀態</th><th>目前公開程度</th><th>下次跟進</th></tr></thead><tbody>
+  ${rows.map(({w,r})=>`<tr class="click" data-go="work:${w.id}" data-tab2="rights"><td>${esc(w.title)} <span class="id">${w.id}</span></td><td>${esc(P(r.pid).name)}</td><td><span class="pill p-warn">${r.state}</span></td><td>${w.pub}</td><td class="id">${r.next||'2026-12-11'}</td></tr>`).join('')||'<tr><td colspan="5">全部授權已齊。</td></tr>'}
+  </tbody></table></div><p class="mini">「無法聯絡」超過一年的，可以由典藏負責老師決定是否維持「僅列目錄」。</p>`;
+};
+VIEWS.pages = ()=>`<h1>頁面與招生</h1><p class="sub">系所簡介、招生、在校生專區等固定頁面。（原型未展開）</p>`;
+VIEWS.exh = ()=>`<h1>展覽</h1><div class="tw"><table><thead><tr><th>展覽</th><th>年份</th><th>地點</th><th>作品數</th></tr></thead><tbody>${S.exhs.map(e=>`<tr><td>${esc(e.name)}</td><td>${e.year}</td><td>${esc(e.place)}</td><td>${S.works.filter(w=>w.exh===e.id).length}</td></tr>`).join('')}</tbody></table></div>`;
+VIEWS.images = ()=>`<h1>圖片庫</h1><p class="sub">活動照、上課照、展場照都存在這裡，不算作品。消息裡加的照片會自動放進來。（原型未展開）</p>`;
+VIEWS.publog = ()=>`<h1>發布紀錄</h1><p class="sub">每次網站更新的內容與結果。推送失敗時，操作者和管理者都會收到通知，系統每 10 分鐘自動重試。</p><div class="tw"><table><thead><tr><th>時間</th><th>內容</th><th>操作者</th><th>結果</th><th></th></tr></thead><tbody>${S.publishLog.map((l,i)=>`<tr><td class="id">${l.t}</td><td>${esc(l.what)}</td><td>${esc(l.by)}</td><td>${pillStatus(l.st||'已上線')}</td><td>${i===0?'<button class="btn sm">回復到上一版</button>':''}</td></tr>`).join('')}</tbody></table></div><p class="mini">回復上一版時，之後下架的作品與撤回授權的內容不會重新出現。</p>`;
+VIEWS.users = ()=>`<h1>帳號與角色</h1><div class="tw"><table><thead><tr><th>姓名</th><th>角色</th><th>範圍</th></tr></thead><tbody>${Object.values(ROLES).map(r=>`<tr><td>${r.name}</td><td>${r.sys}</td><td>${r.title}</td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:10px"><button class="btn" data-act="handover">停用黃柏翰並轉交他的待辦</button></div><p class="mini">人員異動時，管理者停用帳號，未完成的草稿、退回項目會轉給指定的人；資料不會刪除，建檔紀錄保留原姓名。</p>
+  <h2>審核規則</h2><label class="chk"><input type="checkbox" id="tierT" ${S.tiered?'checked':''}> 小修改（尺寸、英文、關鍵字、補圖）直接上線，審核者每週抽查</label><p class="mini">目前：${S.tiered?'分級審核':'全部事前審核'}。2026-11-27 文偉選定分級審核；原型可以切換比較兩種做法。</p>`;
+VIEWS.vocab = ()=>`<h1>詞彙（媒材）</h1><p>${MEDIA.map(esc).join('、')}</p><p class="mini">新增「別名」可以讓匯入時「青銅」自動對應到「銅」。</p>`;
+VIEWS.log = ()=>`<h1>操作紀錄</h1><p class="sub">誰在什麼時候改了什麼。（原型未展開）</p>`;
+
+/* ---------- 互動 ---------- */
+function bindAfter(){
+  document.querySelectorAll('[data-tab2]').forEach(el=>el.addEventListener('click',()=>{S.tab=el.dataset.tab2},{capture:true}));
+}
+function readNewsForm(){ const n=S.editingNews; if(!n) return; const g=id=>document.getElementById(id);
+  if(g('nTitle')){ n.title=g('nTitle').value; n.cat=g('nCat').value; n.body=g('nBody').value; n.summary=g('nSum').value; n.date=g('nDate').value; n.pin=g('nPin').checked; if(g('nPinUntil')) n.pinUntil=g('nPinUntil').value;
+    document.querySelectorAll('[data-alt]').forEach(i=>n.photos[+i.dataset.alt].alt=i.value);} }
+function newsErrors(n){ const e=[]; if(!n.title.trim()) e.push('標題'); if(!n.body.trim()) e.push('內文'); if(n.photos.some(p=>!p.alt.trim())) e.push('照片文字說明'); if(n.pin&&!n.pinUntil) e.push('置頂到期日');
+  if(n.pin&&S.news.filter(x=>x.pin&&x.id!==n.id&&x.status==='已上線').length>=3) e.push('置頂已滿 3 則'); return e; }
+function commitNews(status){ const n=S.editingNews; delete n.isNew; n.status=status; n.by=n.by||S.role; const i=S.news.findIndex(x=>x.id===n.id); if(i>=0) S.news[i]=n; else S.news.unshift(n); }
+function readWorkForm(w){ document.querySelectorAll('[data-w]').forEach(el=>{ if(el.disabled) return; const k=el.dataset.w; if(w[k]!==el.value){ markChanged(w,k); w[k]=el.value; } });
+  document.querySelectorAll('[data-wck]').forEach(el=>{w[el.dataset.wck]=el.checked});
+  document.querySelectorAll('[data-img]').forEach(el=>{ if(el.disabled) return; w.imgMeta=w.imgMeta||[]; const m=w.imgMeta[+el.dataset.img]=w.imgMeta[+el.dataset.img]||{}; m[el.dataset.f]=el.value; });
+  document.querySelectorAll('[data-crole]').forEach(el=>{const c=w.creators[+el.dataset.crole]; if(c.role!==el.value){c.role=el.value; markChanged(w,'creators');}});
+  document.querySelectorAll('[data-rstate]').forEach(el=>{const r=w.rights.find(x=>x.pid===el.dataset.rstate); if(r&&r.state!==el.value){r.state=el.value; markChanged(w,'rights');}}); }
+const MINOR=['titleEn','descEn','dims','edition','keywords','promo','src','images','location'];
+function isMinor(w){ return w.changedKeys&&w.changedKeys.size&&[...w.changedKeys].every(k=>MINOR.includes(k)); }
+function markChanged(w,k){ if(!w.changedGroups||!w.changedGroups.add) w.changedGroups=new Set(); if(!w.changedKeys||!w.changedKeys.add) w.changedKeys=new Set(); w.changedKeys.add(k); w.changedGroups.add(['dims','edition','desc','descEn','keywords','location','rights','pub'].includes(k)?'coll':'web');
+  if(w.status==='已上線'){ w.live=true; w.prev=w.prev||snapshot(w); w.status='修改中'; } if(w.comments[k]) w.resolved=(w.resolved||0)+1; }
+function snapshot(w){return {title:w.title,year:w.year,medium:w.medium,dims:w.dims,desc:w.desc,pub:w.pub+'（授權：'+rightsSummary(w)+'）',creators:creatorsText(w,true)}}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){ e.preventDefault(); if(S.view==='work'){const w=Wk(S.param); if(w&&!['待審核'].includes(w.status)) readWorkForm(w);} if(S.view.startsWith('news-')) readNewsForm();
+    const [v,...p]=g.dataset.go.split(':'); const tab2=g.dataset.tab2; go(v,p.join(':')||null); if(tab2){S.tab=tab2; render();} return; }
+  const t=e.target.closest('[data-tab]'); if(t){ const w=Wk(S.param); readWorkForm(w); S.tab=t.dataset.tab; render(); track('tab:'+S.tab); return; }
+  const a=e.target.closest('[data-act]'); if(!a) return; e.preventDefault(); const act=a.dataset.act; if(ACT[act]) ACT[act](a); if(S.scn) S.results[S.scn].clicks++;
+});
+document.addEventListener('change',e=>{ if(e.target.id==='nCat'||e.target.id==='nPin'){ readNewsForm(); render(); }
+  if(e.target.id==='w_pub'||e.target.dataset.rstate){ const w=Wk(S.param); if(w){ if(e.target.id==='w_pub') w.pubManual=true; readWorkForm(w); render(); } }
+  else if(e.target.dataset.w){ const w=Wk(S.param); if(w) readWorkForm(w); } });
+document.addEventListener('input',e=>{ if((e.target.dataset.w||e.target.dataset.img)&&S.view==='work'){ const w=Wk(S.param); if(!w||w.status==='待審核') return; const before=w.status; readWorkForm(w); const a=$('#wAside'); if(a) a.innerHTML=workAside(w,S.tab,false); if(before!==w.status){ const b=$('#liveBanner'); if(b) b.hidden=false; const pl=$('#wPills'); if(pl) pl.innerHTML=pillStatus(w.status)+' '+pillLevel(w.level); } } });
+$('#roleSel').innerHTML=Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${r.name}・${r.title}（${r.sys}）</option>`).join('');
+$('#roleSel').addEventListener('change',e=>{ switchRole(e.target.value); });
+function switchRole(k){ S.role=k; $('#roleSel').value=k; S.catalogQueue=null; go('home'); track('role:'+k); }
+
+const ACT = {
+  addPhotos(){ readNewsForm(); S.editingNews.photos.push({alt:''},{alt:''}); render(); },
+  searchWork(){ readNewsForm(); const q=$('#wSearch').value.trim(); const hits=S.works.filter(w=>w.status!=='草稿'&&(w.title+creatorsText(w)).includes(q)&&q);
+    $('#wResults').innerHTML = hits.length? hits.map(w=>`<div class="row" style="padding:4px 0"><span>${esc(w.title)}・${creatorsText(w)}・<span class="id">${w.id}</span></span><button class="btn sm" data-act="linkWork" data-id="${w.id}">加入</button></div>`).join('')
+     : `<div class="banner b-warn" style="margin-top:6px">找不到「${esc(q)}」。作品由典藏助理建檔，你可以先發布這則消息，不影響上線。<div class="row" style="margin-top:6px"><button class="btn sm" data-act="reqWork" data-q="${esc(q)}">請典藏助理建檔，完成後通知我</button></div></div>`; track('searchWork',q); },
+  linkWork(a){ readNewsForm(); if(!S.editingNews.works.includes(a.dataset.id)) S.editingNews.works.push(a.dataset.id); render(); track('linkWork',a.dataset.id); },
+  unlinkWork(a){ readNewsForm(); S.editingNews.works=S.editingNews.works.filter(x=>x!==a.dataset.id); render(); },
+  reqWork(a){ readNewsForm(); const n=S.editingNews; S.requests.push({id:'q'+(S.requests.length+1),title:a.dataset.q,newsId:n.id,newsTitle:n.title||'（未命名消息）',from:'陳怡君',state:'待建檔'}); toast('已通知典藏助理李佳穎。她建檔後，作品會自動關聯到這則消息。'); track('reqWork'); },
+  previewNews(){ readNewsForm(); const n=S.editingNews; modal(`<h2 style="margin-top:0">預覽</h2><div class="public"><div class="bar">scp.ntua.edu.tw/news/…</div><div style="padding:16px"><span class="pill p-info">${n.cat}</span><h2>${esc(n.title||'（標題）')}</h2><p class="mini">${esc(n.summary)}</p><p>${esc(n.body)}</p><div class="thumbs">${n.photos.map((p,i)=>`<div class="thumb">${esc(p.alt||'（缺文字說明）')}</div>`).join('')}</div>${n.works.length?`<h3>相關作品</h3><div class="thumbs">${n.works.map(id=>`<div class="thumb">${esc(Wk(id).title)}</div>`).join('')}</div>`:''}</div></div>`); track('preview'); },
+  saveNews(){ readNewsForm(); commitNews(S.editingNews.status==='已上線'?'已上線':'草稿'); toast('已存草稿。'); render(); },
+  publishNews(){ readNewsForm(); if(needsReview(S.editingNews.cat,S.editingNews)){ toast('這則提到招生或法規，已改為送審。'); render(); track('forcedReview'); return; } const er=newsErrors(S.editingNews); if(er.length){ toast('還不能發布：請補上 '+er.join('、')); markErr(er); track('publishBlocked',er); return; }
+    const sched=S.editingNews.date>today; commitNews(sched?'排入發布':'上線中'); const nid=S.editingNews.id; setTimeout(()=>{ const n=S.news.find(x=>x.id===nid); if(n&&n.status==='上線中'){ n.status='已上線'; if(S.view==='news') render(); toast('「'+n.title+'」已出現在網站上。'); } },6000); S.publishLog.unshift({t:'2026-11-27 10:'+String(10+S.publishLog.length).padStart(2,'0'),what:'消息「'+S.editingNews.title+'」',by:R().name,st:sched?'已排程':'已上線'}); toast(sched?'已排程，'+S.editingNews.date+' 自動上線。':'已送出發布，約 3 分鐘後出現在網站上；完成時會再通知你。'); track('newsPublished',S.editingNews); go('news'); },
+  submitNews(){ readNewsForm(); const er=newsErrors(S.editingNews); if(er.length){ toast('還不能送審：請補上 '+er.join('、')); markErr(er); return; } S.editingNews.submittedAt=today; S.editingNews.reviewScope='web'; S.editingNews.comments={}; commitNews('待審核'); toast('已送審，系主任會收到通知。'); track('newsSubmitted'); go('news'); },
+  wfilter(){ S.wf={q:$('#wfq').value.trim(),lv:$('#wflv').value,rt:$('#wfrt').value}; render(); },
+  pSearch(){ const q=$('#pSearch').value.trim(); const w=Wk(S.param); readWorkForm(w); const hits=S.people.filter(p=>q&&p.name.includes(q));
+    $('#pResults').innerHTML=(hits.map(p=>`<div class="row" style="padding:3px 0"><span>${esc(p.name)}・${p.kind}・${esc(p.post)}</span><button class="btn sm" data-act="addCreator" data-pid="${p.id}">加入</button></div>`).join('')||'')+(q?`<div class="row" style="padding:3px 0"><span class="mini">${hits.length?'不是這幾位？':'人物資料裡沒有「'+esc(q)+'」。'}</span><button class="btn sm" data-act="newPerson" data-q="${esc(q)}">新增人物「${esc(q)}」</button></div>`:''); },
+  addCreator(a){ const w=Wk(S.param); readWorkForm(w); if(!w.creators.some(c=>c.pid===a.dataset.pid)) w.creators.push({pid:a.dataset.pid,role:'創作者'}); markChanged(w,'creators'); render(); track('addCreator'); },
+  newPerson(a){ modal(`<h2 style="margin-top:0">新增人物：${esc(a.dataset.q)}</h2><div class="grid-form"><div class="field"><label for="npKind">身分</label><select id="npKind"><option>學生</option><option>系友</option><option>校外</option><option>教師</option></select></div><div class="field"><label for="npPost">說明</label><input id="npPost" placeholder="例：2026 學士班畢業、校外金工師傅"></div></div><p class="mini">新增後就能在其他作品重複使用。同名同姓時，用「說明」區分。</p><div class="row"><button class="btn pri" data-act="npSave" data-q="${esc(a.dataset.q)}">新增並加入作品</button></div>`); },
+  npSave(a){ const id='p'+(S.people.length+1); S.people.push({id,name:a.dataset.q,en:'',kind:$('#npKind').value,status:'—',post:$('#npPost').value||'—',since:0,courses:[],workshop:''}); closeModal(); ACT.addCreator({dataset:{pid:id}}); },
+  cUp(a){ const w=Wk(S.param); readWorkForm(w); const i=+a.dataset.i; if(i>0){[w.creators[i-1],w.creators[i]]=[w.creators[i],w.creators[i-1]]; markChanged(w,'creators'); render();} },
+  cDel(a){ const w=Wk(S.param); readWorkForm(w); w.creators.splice(+a.dataset.i,1); markChanged(w,'creators'); render(); },
+  addImg(){ const w=Wk(S.param); readWorkForm(w); w.images++; markChanged(w,'images'); render(); },
+  quickLive(){ const w=Wk(S.param); readWorkForm(w); w.status='已上線'; w.live=null; w.prev=null; w.changedKeys=null; w.changedGroups=null; S.audit=(S.audit||0)+1; S.publishLog.unshift({t:'2026-11-27 11:40',what:'作品 '+w.id+' 小修改（事後抽查）',by:R().name,st:'已上線'}); toast('已送出，約 3 分鐘後網站更新。這次修改會列入審核者每週抽查清單。'); render(); track('quickLive',w); },
+  previewWork(){ const w=Wk(S.param); readWorkForm(w); modal(`<h2 style="margin-top:0">網站上的樣子</h2>${publicWork(w)}<p class="mini">公開程度：${w.pub}。完整度：${w.level}。</p>`); track('previewWork'); },
+  saveWork(){ const w=Wk(S.param); readWorkForm(w); if(w.level==='基本資料'&&completeness(w).c>0) w.level='著錄中'; toast(w.live?'已存檔。網站仍顯示舊版，送審通過後才更新。':'已存檔。'); render(); track('saveWork',w); },
+  markCatalog(){ const w=Wk(S.param); readWorkForm(w); const c=completeness(w); const miss=c.cat.filter(x=>!x[1]&&x[0]!=='作品說明（英）').map(x=>x[0]);
+    if(miss.length){ toast('還缺：'+miss.join('、')+'。英文說明可以之後補。'); return; } w.level='著錄完成'; markChanged(w,'dims'); toast('已標記著錄完成。可以送典藏審核，或之後整批送。'); render(); track('markCatalog',w); },
+  startQueue(){ const list=S.works.filter(w=>['基本資料','著錄中'].includes(w.level)&&w.status!=='待審核'); S.catalogQueue=list.map(w=>w.id); S.tab='catalog'; S.view='work'; S.param=list[0].id; render(); track('startQueue'); },
+  saveNext(){ const w=Wk(S.param); readWorkForm(w); if(w.level==='基本資料'&&completeness(w).c>0) w.level='著錄中'; const q=S.catalogQueue; const i=q.indexOf(w.id); if(i<q.length-1){ S.param=q[i+1]; S.tab='catalog'; render(); toast('已存檔，打開下一筆。'); } else { S.catalogQueue=null; go('catalog'); toast('清單已完成。'); } track('saveNext'); },
+  submitWork(){ const w=Wk(S.param); readWorkForm(w); const c=completeness(w); if(c.b<c.basic.length){ toast('還不能送審：缺 '+c.basic.filter(x=>!x[1]).map(x=>x[0]).join('、')); return; }
+    const scope=(['著錄中','著錄完成','已收錄典藏'].includes(w.level)||(w.changedGroups&&w.changedGroups.has&&w.changedGroups.has('coll')))?'coll':'web';
+    const dup=S.works.find(x=>x!==w&&x.title===w.title&&x.creators[0]?.pid===w.creators[0]?.pid); if(dup&&!w.dupOk){ w.dupOk=true; toast('提醒：已有一件同名、同創作者的作品 '+dup.id+'。確定不是重複，再按一次送審。'); return; }
+    if(w.fromReq){ const q=S.requests.find(x=>x.id===w.fromReq); const n=S.news.find(x=>x.id===q.newsId); if(n&&!n.works.includes(w.id)) n.works.push(w.id); q.state='已建檔'; q.workId=w.id; }
+    w.reviewScope=scope; w.status='待審核'; w.submittedBy=S.role; w.submittedAt=today; w.returnNote=''; w.comments={}; toast(scope==='coll'?'已送典藏審核（林素真老師）。':'已送網站審核（吳文正主任）。'); track('workSubmitted',w); render(); },
+  submitCatalogBatch(){ const l=S.works.filter(w=>w.level==='著錄完成'&&w.status!=='待審核'); l.forEach(w=>{w.status='待審核';w.reviewScope='coll';w.submittedBy='coll';w.submittedAt=today;}); toast(`已整批送典藏審核 ${l.length} 件。`); track('catalogBatch',l.length); render(); },
+  withdraw(){ const w=Wk(S.param); w.status=w.live?'修改中':'草稿'; toast('已撤回，可以繼續修改。'); render(); },
+  discardDraft(){ const w=Wk(S.param); Object.assign(w,{status:'已上線',live:null}); toast('已放棄修改，回到網站上的版本。'); render(); },
+  gotForm(a){ const w=Wk(S.param); readWorkForm(w); const r=w.rights.find(x=>x.pid===a.dataset.pid); r.state='已同意'; markChanged(w,'rights'); toast('已上傳授權書並改為「已同意」。'); render(); track('gotForm',w); },
+  takedown(){ const w=Wk(S.param); modal(`<h2 style="margin-top:0">下架 ${esc(w.title)}</h2><p>下架會立即生效，不需要等審核；典藏負責老師會收到通知，事後補看。網址保留，顯示「此作品資料已不公開」，圖片同時從網站移除。</p><label class="chk"><input type="checkbox" id="tdName" checked> 頁面也不顯示作品名稱與創作者姓名</label><div class="field"><label for="tdWhy">原因（只在後台）</label><select id="tdWhy"><option>創作者撤回授權</option><option>資料有誤，修正後再上線</option><option>其他</option></select></div><div class="row" style="margin-top:10px"><button class="btn badb" data-act="tdGo">確定下架</button></div>`); },
+  askEdit(){ toast('已留言給典藏助理李佳穎，她修改後會通知你。'); },
+  handover(){ toast('已停用工讀生黃柏翰，2 筆草稿已轉給李佳穎。'); },
+  delDraft(){ const w=Wk(S.param); S.works=S.works.filter(x=>x!==w); toast('已刪除草稿。'); go('works'); },
+  tdGo(){ const w=Wk(S.param); w.hideName=$('#tdName').checked; w.tdWhy=$('#tdWhy').value; if(w.tdWhy.includes('撤回')) w.revoked=true; w.status='已下架'; w.pub='暫不公開'; w.live=null; closeModal(); toast('已下架，約 3 分鐘後網站更新。'); render(); track('takedown',w); },
+  closeModal(){ closeModal(); },
+  // 匯入
+  impNext0(){ const v=$('#impExh').value; if(!v){toast('請先選展覽。');return;} if(v==='new'){ S.exhs.unshift({id:'e9',name:'2026 雕塑學系畢業展「餘溫」',year:'2026',place:'臺北當代藝術館'}); } S.importState={step:1,exh:v==='new'?'e9':v,open:$('#impOpen').value}; render(); track('imp0'); },
+  impDl(){ toast('已下載「作品匯入範本.xlsx」（示範）。'); },
+  impNext1(){ S.importState.step=2; render(); },
+  impUpload(){ S.importState.step=3; S.importState.issues=[
+    {row:12,type:'vocab',text:'媒材：青銅',msg:'「青銅」不在媒材選單裡',opts:['改成「銅」','改成「複合媒材」']},
+    {row:23,type:'vocab',text:'媒材：陶土、木',msg:'寫了兩種媒材',opts:['改成「複合媒材」','保留第一個「陶」']},
+    {row:8,type:'newperson',text:'創作者：林冠宇',msg:'人物資料裡找不到',opts:['新增為學生']},
+    {row:31,type:'newperson',text:'創作者：陳思妤',msg:'人物資料裡找不到',opts:['新增為學生']},
+    {row:44,type:'newperson',text:'創作者：高子晴、許書豪',msg:'「高子晴」找不到；「許書豪」已有資料',opts:['新增高子晴為學生']},
+    {row:52,type:'dup',text:'創作者：王小明（Excel 填：碩士班 2026 畢業）',msg:'已有一位「王小明」（2019 學士班畢業）。可能是同一人回來念碩士，也可能同名同姓。',opts:['是同一人，加上碩士班身分','不是，新增另一位'],info:'既有資料：王小明，2015 入學、2019 學士班畢業，作品〈褶〉。Excel 這列：碩士班 2026 畢業。不確定時請問同學本人，或選「不是」，日後可以合併。'},
+    {row:57,type:'missing',text:'作品名稱：（空白）',msg:'必填欄位空白',opts:['先填「無題」','略過這一列（之後補）']}
+  ]; render(); track('impUpload'); },
+  impUndo(a){ S.importState.issues[+a.dataset.k].fixed=null; render(); },
+  impFix(a){ const i=S.importState.issues[+a.dataset.k]; i.fixed=a.dataset.o; render(); },
+  impFixAllPeople(){ S.importState.issues.filter(i=>i.type==='newperson'&&!i.fixed).forEach(i=>i.fixed='已新增為學生'); render(); },
+  impBack(){ S.importState.step=2; render(); },
+  impCreate(){ const st=S.importState; st.from=S.nextWork; st.unsigned=7; st.newPeople=st.issues.filter(i=>i.type==='newperson'||(i.type==='dup'&&i.fixed&&i.fixed.startsWith('不是'))).length; for(let i=0;i<60;i++){ const id='w-000'+(S.nextWork++); S.works.push({id,title:i===0?'餘溫':'畢業展作品 '+(i+1),titleEn:'',creators:[{pid:'p6',role:'創作者'}],year:'2026',medium:'陶',exh:st.exh,images:0,status:'草稿',level:'基本資料',dims:'',edition:'',desc:'',descEn:'',keywords:'',location:'',pub:i<7?'僅列目錄':'完整公開',rights:[{pid:'p6',state:i<7?'待確認':'已同意'}],comments:{},photog:'',promo:'',history:[],imp:true,batch:'2026 畢業展 60 件'}); }
+    st.step=4; render(); track('impCreate'); },
+  impImgs(){ const st=S.importState; st.match={ok:179,miss:[{f:'17-3.jpg',why:'序號應為三碼「017」',fix:'改配到 017'},{f:'IMG_2231.jpg',why:'檔名沒有序號',fix:'手動指定作品'},{f:'061-1.jpg',why:'沒有第 061 列',fix:'略過這張'}]}; S.works.filter(w=>w.imp).forEach(w=>w.images=3); st.step=5; render(); track('impImgs'); },
+  imgFix(a){ const m=S.importState.match.miss[+a.dataset.k]; if(m.fix.includes('手動')){ modal(`<h2 style="margin-top:0">把 ${m.f} 配給哪一件？</h2><div class="field"><label for="imgTo">作品（暫用序號・名稱・創作者）</label><select id="imgTo">${Array.from({length:60},(_,i)=>`<option>${String(i+1).padStart(3,'0')}・${i===0?'餘溫':'畢業展作品 '+(i+1)}</option>`).join('')}</select></div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="imgTo" data-k="${a.dataset.k}">配對</button></div>`); return; } m.done=m.fix.includes('略過')?'已略過':'已配對到 017'; render(); },
+  imgTo(a){ const m=S.importState.match.miss[+a.dataset.k]; m.done='已配對到 '+$('#imgTo').value.split('・')[0]; closeModal(); render(); },
+  impToSubmit(){ S.importState.step=6; render(); },
+  impSubmit(){ const st=S.importState; st.when=$('#impWhen').value; S.works.filter(w=>w.imp&&w.status==='草稿').forEach(w=>{w.status='待審核';w.reviewScope='web';w.submittedBy='coll';w.submittedAt=today;}); st.step=7; render(); track('impSubmitted'); },
+  impReset(){ S.importState=null; render(); },
+  approveBatchAsk(a){ const b=a.dataset.b; const n=S.works.filter(w=>w.batch===b&&w.status==='待審核').length; modal(`<h2 style="margin-top:0">整批通過 ${n} 件？</h2><p>通過後會在 ${(S.importState&&S.importState.when||'2026-12-06T10:00').replace('T',' ')} 自動上線。上線前都可以在「發布紀錄」取消這次排程。</p><p class="mini">你已抽看 ${(S.viewed||[]).length} 件。</p><div class="row"><button class="btn pri" data-act="approveBatch" data-b="${esc(b)}">確定通過 ${n} 件</button></div>`); },
+  approveBatch(a){ closeModal(); const b=a.dataset.b; const l=S.works.filter(w=>w.batch===b&&w.status==='待審核'); l.forEach(w=>{w.status='排入發布';}); S.publishLog.unshift({t:'2026-12-06 10:00（排程）',what:`作品 ${l.length} 件（${b}）`,by:R().name}); S.batchDone={n:l.length,when:(S.importState&&S.importState.when||'2026-12-06T10:00').replace('T',' ')}; toast(`已通過 ${l.length} 件，將於 ${S.batchDone.when} 自動上線。`); track('batchApproved',l.length); render(); },
+  // 審核
+  cmField(a){ document.getElementById('cm-'+a.dataset.k).classList.add('show'); document.querySelector(`[data-cm="${a.dataset.k}"]`).focus(); },
+  fixField(a){ const [type,id]=S.param.split(':'); const k=a.dataset.k; const obj=type==='work'?Wk(id):S.news.find(x=>x.id===id); modal(`<h2 style="margin-top:0">直接修改</h2><div class="field"><label for="fxv">新的內容</label><input id="fxv" value="${esc(obj[k]||'')}"></div><p class="mini">會記錄「由審核者修改」，送審者也看得到。</p><button class="btn pri" data-act="fxSave" data-k="${k}">修改</button>`); },
+  fxSave(a){ const [type,id]=S.param.split(':'); const obj=type==='work'?Wk(id):S.news.find(x=>x.id===id); obj[a.dataset.k]=$('#fxv').value; closeModal(); toast('已修改並記錄。'); render(); track('reviewerFix'); },
+  approve(a){ const {t,id}=a.dataset; if(t==='work'){const w=Wk(id); w.status='排入發布'; w.live=null; w.prev=null; w.changedGroups=null; if(w.reviewScope==='coll'&&w.level==='著錄完成') w.level='已收錄典藏'; setTimeout(()=>{w.status='已上線'},0);} if(t==='news'){const n=S.news.find(x=>x.id===id); n.status='已上線';} if(t==='person'){const p=P(id); p.status='離職'; p.post=p.post+'（2027-01-31 離職）'; p.pendingCourse=p.pending.later.length?p.pending.later:null; p.pending=null;}
+    S.publishLog.unshift({t:'2026-11-27 11:'+String(10+S.publishLog.length).padStart(2,'0'),what:(t==='work'?'作品 ':t==='news'?'消息 ':'人物 ')+id,by:R().name}); toast('已通過，排入發布。送審者會收到通知。'); track('approved',{t,id}); go('review'); },
+  reject(a){ const {t,id}=a.dataset; const note=$('#rvNote').value.trim(); const cms={}; document.querySelectorAll('[data-cm]').forEach(i=>{ if(i.value.trim()) cms[i.dataset.cm]=i.value.trim(); });
+    if(!note&&!Object.keys(cms).length){ toast('退回時請寫一句原因，或在欄位旁留意見。'); $('#rvNote').focus(); track('rejectBlocked'); return; }
+    const obj=t==='work'?Wk(id):S.news.find(x=>x.id===id); obj.status='退回修改'; obj.returnNote=note||'請看欄位旁的意見。'; obj.comments=cms; obj.returnBy=R().name; obj.prev=obj.prev||snapshot2(obj,t);
+    toast('已退回，送審者會在後台待辦和學校信箱收到意見。'); track('rejected',{t,id}); go('review'); },
+  // 離職
+  lvStart(){ S.peopleWizard={pid:S.param}; render(); track('lvStart'); },
+  lvCancel(){ S.peopleWizard=null; render(); },
+  lvSubmit(){ const p=P(S.param); const ws=$('#lvWs'); if(ws&&!ws.value){ toast('請選擇工坊的新負責人，或選「暫由系辦代理」。'); ws.focus(); track('lvBlocked'); return; }
+    const later=[]; document.querySelectorAll('[data-lvc]').forEach(s=>{ if(s.value.startsWith('之後')) later.push(p.courses[+s.dataset.lvc]); });
+    p.pending={summary:'辦理'+$('#lvType').value+'（生效日 '+$('#lvDate').value+'）',effects:['師資頁移到歷任師資','個人頁：'+$('#lvPage').value,(ws?p.workshop+'改由 '+ws.value+' 負責':''),...p.courses.map((c,i)=>'課程「'+c+'」：'+document.querySelector(`[data-lvc="${i}"]`).value)].filter(Boolean),later};
+    S.peopleWizard=null; toast('已送審，系主任通過後於生效日自動更新網站。'); track('lvSubmitted'); render(); }
+};
+function snapshot2(o,t){ return t==='work'?snapshot(o):{title:o.title,body:o.body}; }
+function markErr(er){ if(er.includes('標題')) $('#f-title')?.classList.add('err'); if(er.includes('內文')) $('#f-body')?.classList.add('err'); }
+function modal(html){ const m=$('#modal'); m.innerHTML=`<div class="modal-bg" data-close="1"><div class="modal" role="dialog" aria-modal="true">${html}<div style="text-align:right;margin-top:12px"><button class="btn" data-act="closeModal">關閉</button></div></div></div>`; m.hidden=false; }
+function closeModal(){ $('#modal').hidden=true; $('#modal').innerHTML=''; }
+$('#modal').addEventListener('click',e=>{ if(e.target.dataset.close) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); } });
+
+/* ---------- 情境測試 ---------- */
+const SCN = [
+  {id:'s1',t:'系辦發消息',role:'office',goal:'幫系上發一則「金屬工坊開放日」活動消息：加兩張活動照，置頂到 12 月 15 日，並關聯張明德老師的作品〈山之息〉。',
+   hints:['左側「消息」或首頁「新增消息」','照片要填文字說明','勾「置頂」後填到期日','在「關聯作品」搜尋「山」','按「發布」'],done:ev=>ev==='newsPublished'},
+  {id:'s2',t:'展覽後批次匯入作品',role:'coll',goal:'2026 畢業展剛結束。把 60 件作品一次建檔、配好照片，並送審，希望開幕當天 10 點上線。',
+   hints:['首頁「展覽後批次匯入」','先選展覽（新增 2026 畢業展）','檢查結果裡每一列都要處理','圖片對不到的要手動處理','最後「整批送審」'],done:ev=>ev==='impSubmitted'},
+  {id:'s3',t:'審核整批作品',role:'head',goal:'你是系主任。審核剛送來的 60 件畢業展作品，抽看幾件後整批通過。（請先完成情境 2）',
+   hints:['左側「待我審核」','整批區塊可以抽看','按「整批通過」'],done:ev=>ev==='batchApproved'},
+  {id:'s4',t:'典藏人員補著錄',role:'coll',goal:'把〈日常的重量〉補上尺寸「45 × 30 × 30 cm」、版次「單件」、現址、關鍵字和中文說明，標記著錄完成並送典藏審核。',
+   hints:['左側「著錄工作清單」','「典藏著錄」分頁','英文說明可以先不填','「標記著錄完成」再「送審」'],done:(ev,d)=>ev==='workSubmitted'&&d.id==='w-000204'},
+  {id:'s5',t:'審核退回',role:'collrev',goal:'你是典藏負責老師。〈城市切片〉的英文說明是空的，尺寸也怪怪的。請退回，並在「尺寸」欄位旁留意見。',
+   hints:['左側「待我審核」','點〈城市切片〉','在「尺寸」旁按「留意見」','按「退回修改」'],done:(ev,d)=>ev==='rejected'&&d.id==='w-000205'},
+  {id:'s6',t:'收到退回後修改',role:'coll',goal:'你的〈城市切片〉被退回了。照意見修改尺寸，再重新送審。（請先完成情境 5）',
+   hints:['首頁待辦有紅色「退回修改」','黃色框是審核意見','改完按「重新送審」'],done:(ev,d)=>ev==='workSubmitted'&&d.id==='w-000205'},
+  {id:'s7',t:'老師離職',role:'office',goal:'張明德老師 2027 年 1 月底離職。請處理他的師資資料、兩門課和金屬工坊負責人。',
+   hints:['左側「人物」→ 張明德','「辦理離職或退休」','工坊負責人必選','送審'],done:ev=>ev==='lvSubmitted'},
+  {id:'s8',t:'師生合作作品',role:'coll',goal:'新增一件作品〈織光〉：許書豪與鄭婷一起創作、周子傑老師指導、校外金工師傅「蘇育成」協力。2025 年、不鏽鋼。',
+   hints:['「作品」→「新增一件作品」','創作者用「找人」加入，並設角色','指導老師、協力不需要授權','有一張圖才能送審'],done:(ev,d)=>ev==='workSubmitted'&&d.creators&&d.creators.length>=4},
+  {id:'s9',t:'授權未齊的作品',role:'coll',goal:'〈共生：金屬與土〉的授權還不齊。今天收到許書豪的授權書，請更新，並看看網站上現在會怎麼顯示。',
+   hints:['「授權追蹤」清單','「授權」分頁','「收到授權書，上傳」','按「預覽網站上的樣子」'],done:ev=>ev==='gotForm'},
+  {id:'s10',t:'發消息時作品還沒建檔',role:'office',goal:'寫一則「鄭婷獲得新人獎」的消息，想關聯她的得獎作品〈餘溫〉，但作品可能還沒建檔。',
+   hints:['在關聯作品搜尋「餘溫」','找不到時可以請典藏助理建檔','消息照樣可以發布'],done:ev=>ev==='newsPublished'},
+  {id:'s11',t:'創作者撤回授權',role:'coll',goal:'系友王小明來信，要求作品〈褶〉今天就從網站拿掉，連名字都不要出現。',
+   hints:['「作品」找到〈褶〉','右邊「緊急下架」','勾選不顯示名稱與姓名'],done:ev=>ev==='takedown'},
+  {id:'s12',t:'修正已上線作品',role:'coll',goal:'〈山之息〉已上線，但尺寸寫錯了，應該是「86 × 42 × 38 cm」。請修正，讓網站更新。',
+   hints:['「作品」→〈山之息〉','「典藏著錄」分頁改尺寸','網站在審核通過前仍顯示舊版','試試右側面板的「分級審核」切換'],done:ev=>ev==='workSubmitted'||ev==='quickLive'}
+];
+function renderDrawer(){
+  const d=$('#drawer'); const cur=SCN.find(s=>s.id===S.scn);
+  d.innerHTML=`<header><b>情境測試</b><button class="btn sm" data-act2="closeDrawer">收起</button></header><div class="body">
+  ${S.lastDone&&!cur?`<div class="banner b-ok">「${S.lastDone}」完成。選下一個情境繼續。</div>`:''}
+  ${cur?`<div class="task"><div class="mini">進行中・身分已切換為 ${ROLES[cur.role].name}（${ROLES[cur.role].title}）</div><b>${cur.t}</b><p style="margin:6px 0">${cur.goal}</p>
+    <label class="chk"><input type="checkbox" id="hintT" ${S.showHints?'checked':''}> 顯示提示</label>${S.showHints?`<ol>${cur.hints.map(h=>`<li>${h}</li>`).join('')}</ol>`:''}
+    <div class="row" style="margin-top:8px"><button class="btn sm warnb" data-act2="stuck">我卡住了</button><button class="btn sm" data-act2="giveup">放棄這題</button></div>
+    <p class="mini">點擊 ${S.results[cur.id].clicks} 次・卡住 ${S.results[cur.id].stuck.length} 次</p></div>`:
+    `<p class="mini">選一個情境。系統會切換到對應的身分，畫面不給提示，完成時自動記錄。給系上同仁實測時，請關閉「顯示提示」。</p>`}
+  ${SCN.map((s,i)=>{const r=S.results[s.id];return `<div class="scn ${r&&r.done?'done':''}" data-act2="pick" data-id="${s.id}" tabindex="0"><h5>${i+1}. ${s.t} ${r&&r.done?'✓':''}</h5><p>${ROLES[s.role].title}${r&&r.done?`・${r.secs} 秒・${r.clicks} 次點擊`:''}</p></div>`}).join('')}
+  <label class="chk"><input type="checkbox" id="tierD" ${S.tiered?'checked':''}> 試用「分級審核」（小修改直接上線、事後抽查）</label>
+  <div class="row"><button class="btn sm" data-act2="copy">複製測試結果</button><button class="btn sm ghost" data-act2="reset">重設示範資料</button></div>
+  <textarea id="resultTxt" aria-label="測試結果" readonly style="width:100%;min-height:80px;font-size:12px;border:1px solid var(--line);border-radius:6px" hidden></textarea></div>`;
+}
+function checkScenario(ev,data){ const cur=SCN.find(s=>s.id===S.scn); if(!cur) return; const r=S.results[cur.id]; if(!r.done&&cur.done(ev,data||{})){ r.done=true; r.secs=Math.round((Date.now()-r.start)/1000); S.lastDone=cur.t; S.scn=null; const d=$('#drawer'); if(d.hidden){ d.hidden=false; } } renderDrawer(); }
+$('#openScn').addEventListener('click',()=>{ $('#drawer').hidden=false; renderDrawer(); });
+$('#drawer').addEventListener('click',e=>{ const a=e.target.closest('[data-act2]'); if(!a) return; const k=a.dataset.act2;
+  if(k==='closeDrawer') $('#drawer').hidden=true;
+  if(k==='pick'){ const s=SCN.find(x=>x.id===a.dataset.id); S.scn=s.id; S.results[s.id]={start:Date.now(),clicks:0,stuck:[],events:[],done:false}; switchRole(s.role); if(window.innerWidth<900) $('#drawer').hidden=true; }
+  if(k==='stuck'){ S.results[S.scn].stuck.push({view:S.view,at:Math.round((Date.now()-S.results[S.scn].start)/1000)}); S.showHints=true; toast('已記錄卡住的位置，提示已打開。'); }
+  if(k==='giveup'){ S.results[S.scn].gaveUp=true; S.scn=null; }
+  if(k==='copy'){ const txt=SCN.map((s,i)=>{const r=S.results[s.id]; return `${i+1}. ${s.t}：${!r?'未測':r.done?`完成，${r.secs} 秒，${r.clicks} 次點擊，卡住 ${r.stuck.length} 次${r.stuck.length?'（'+r.stuck.map(x=>x.view+'@'+x.at+'s').join('、')+'）':''}`:r.gaveUp?'放棄':'進行中'}`}).join('\n');
+    const ta=$('#resultTxt'); ta.hidden=false; ta.value=txt; navigator.clipboard?.writeText(txt).then(()=>toast('已複製。'),()=>{ta.select();toast('請手動複製下方文字。');}); return; }
+  if(k==='reset'){ const keep={results:S.results}; S=seed(); S.results=keep.results; go('home'); }
+  renderDrawer(); });
+$('#drawer').addEventListener('change',e=>{ if(e.target.id==='hintT'){ S.showHints=e.target.checked; renderDrawer(); } if(e.target.id==='tierD'){ S.tiered=e.target.checked; render(); renderDrawer(); } });
+document.addEventListener('change',e=>{ if(e.target.id==='tierT'){ S.tiered=e.target.checked; render(); } });
+render();
+</script>
+
+</body></html>
