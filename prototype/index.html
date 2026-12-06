@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雕塑學系新網站原型（試用）</title>
+<style>
+  :root{--ink:#1d1d1b;--mute:#6b6b66;--line:#dcdad3;--bg:#f6f5f1}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+  main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+  .tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 12px;background:#fff}
+  h1{font-size:28px;margin:14px 0 8px;font-weight:700;letter-spacing:.02em}
+  p.lead{color:var(--mute);margin:0 0 32px}
+  .cards{display:grid;gap:16px}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+  a.card:hover,a.card:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
+  a.card h2{font-size:20px;margin:0 0 6px}
+  a.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+  a.card span{font-weight:700}
+  .note{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;font-size:15px}
+  .note h3{margin:0 0 6px;font-size:16px}
+  .note ul{margin:0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">試用版・僅供內部測試</span>
+  <h1>國立臺灣藝術大學雕塑學系<br>新網站原型</h1>
+  <p class="lead">這裡是新網站的可點擊原型，讓老師先實際操作、看看順不順手。手機、平板、電腦都可以開。</p>
+  <div class="cards">
+    <a class="card" href="collections/">
+      <h2>典藏區（對外看到的畫面）</h2>
+      <p>作品搜尋、分類瀏覽、作品頁、人物頁，以及校外與校內看到的差別。</p>
+      <span>開始試用 →</span>
+    </a>
+    <a class="card" href="admin/">
+      <h2>後台（系上工作人員用）</h2>
+      <p>建檔、送審、審核、上架的流程，可以切換編輯、審核、管理三種身分試試看。</p>
+      <span>開始試用 →</span>
+    </a>
+  </div>
+  <div class="note">
+    <h3>試用前請先知道</h3>
+    <ul>
+      <li>畫面裡的人名、作品、圖片都是示範用的假資料，不是真的作品。</li>
+      <li>在這裡做的任何操作都不會存檔，也不會送出到任何地方，可以放心點。</li>
+      <li>正式後台會放在學校主機上，只有在校內網路或 VPN 下，用學校帳號才能登入；這個試用版為了方便測試，不需要登入。</li>
+      <li>有任何想法或覺得不順的地方，記下來告訴我們就好。</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
