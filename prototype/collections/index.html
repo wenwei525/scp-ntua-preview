@@ -67,7 +67,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-nav .lang{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;gap:6px}
 .site-nav .lang a.on{color:var(--ink);border:0;font-weight:500}
 .subnav{border-bottom:1px solid var(--line);background:var(--soft)}
-.subnav .in{display:flex;gap:22px;overflow-x:auto;padding-block:9px;font-size:14px;align-items:baseline}
+.subnav .in{display:flex;gap:22px;overflow-x:auto;padding-block:9px;font-size:14px;align-items:baseline;scrollbar-width:thin}
+@media (max-width:700px){.subnav .in{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 .subnav .in a{white-space:nowrap;color:var(--muted)}
 .subnav .in a.on{color:var(--ink);font-weight:500}
 .subnav .lbl{font-family:var(--serif);font-weight:600;color:var(--ink);margin-right:6px;white-space:nowrap}
@@ -453,7 +454,7 @@ const D=[
  DMAKE({id:'d-000303',g:'article',type:'新聞報導',title:'1996 系展報導',titleEn:'Press Report on the 1996 Department Exhibition',credit:'原報社記者',date:'1996',src:'地方報紙（剪報，報名待查）',srcEn:'Local newspaper (clipping)',abs:'地方報紙對 1996 年系展的報導。',absEn:'',pub:'僅列目錄',holder:'原報社',col:'archive',ser:'h-press',scans:1,clip:true,kw:'剪報、系展、系史'}),
  DMAKE({id:'d-000401',g:'pub',type:'展覽圖錄',lib:'catalogue',title:'重量：2025 雕塑學系畢業展',titleEn:'Weight: 2025 Graduation Exhibition',credit:'國立臺灣藝術大學雕塑學系 編',date:'2025',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',npages:'168 頁',isbn:'978-626-0000-00-0（示意）',copies:'3 冊',loc:'本系資料室 EX-2025-01',lang:'中文、英文',abs:'2025 雕塑學系畢業展「重量」的展覽圖錄，收錄 42 位畢業生作品、策展論述與指導老師序文。電子版全文可線上閱讀。',absEn:'Catalogue of the 2025 graduation exhibition, with works by 42 graduates and a curatorial essay.',pub:'完全公開',holder:'雕塑學系',about:{p:[],w:['w-000210','w-000211','w-000212'],e:['e1']},scans:168,kw:'畢業展、圖錄'}),
  DMAKE({id:'d-000008',g:'article',type:'策展論述',title:'重量之後',titleEn:'After Weight',authors:[['p2','作者']],date:'2025',src:'《重量：2025 雕塑學系畢業展》圖錄',srcEn:'Weight (exhibition catalogue)',pages:'頁 6–9',abs:'指導老師劉雅文為 2025 畢業展撰寫的策展論述，說明「重量」從材料、身體與記憶三個方向展開。',absEn:'',text:['（示意全文）「重量」不只是材料的重量……'],pub:'完全公開',holder:'劉雅文',col:'graduation',ser:'g-2025',sub:'評論與報導',inPub:'d-000401',about:{p:[],w:[],e:['e1']},scans:4,kw:'策展、畢業展'}),
- DMAKE({id:'d-000402',g:'pub',type:'展覽圖錄',lib:'catalogue',title:'材質的時間：2023 教師聯展',titleEn:'Time of Materials: 2023 Faculty Exhibition',credit:'張明德 主編',date:'2023',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',npages:'96 頁',isbn:'（無）',copies:'2 冊',loc:'本系資料室 EX-2023-02',abs:'2023 教師聯展「材質的時間」圖錄，收錄參展教師作品與創作自述。目前只提供書目，實體書在本系資料室。',absEn:'',pub:'僅列目錄',holder:'雕塑學系、各參展教師',about:{p:['p1','p2','p3'],w:['w-000119','w-000131','w-000164'],e:['e4']},scans:0,kw:'教師聯展、圖錄'}),
+ DMAKE({id:'d-000402',g:'pub',type:'展覽圖錄',lib:'catalogue',title:'材質的時間：2023 教師聯展',titleEn:'Time of Materials: 2023 Faculty Exhibition',authors:[['p1','編者']],credit:'',date:'2023',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',npages:'96 頁',isbn:'（無）',copies:'2 冊',loc:'本系資料室 EX-2023-02',abs:'2023 教師聯展「材質的時間」圖錄，收錄參展教師作品與創作自述。目前只提供書目，實體書在本系資料室。',absEn:'',pub:'僅列目錄',holder:'雕塑學系、各參展教師',about:{p:['p1','p2','p3'],w:['w-000119','w-000131','w-000164'],e:['e4']},scans:0,kw:'教師聯展、圖錄'}),
  DMAKE({id:'d-000403',g:'pub',type:'學位論文',lib:'thesis',title:'銅與時間的皮膚：林秀蘭創作論述',titleEn:'',authors:[['p8','作者']],date:'2014',publisher:'國立臺灣藝術大學雕塑學系碩士班',place:'新北市',npages:'112 頁',loc:'本校圖書館',abs:'林秀蘭的碩士創作論述，說明以銅片拓印牆面、記錄時間痕跡的創作方法，討論〈時間的皮膚〉等作品。',absEn:'',pub:'僅列目錄',url:'https://（臺灣博碩士論文知識加值系統，示意）',holder:'林秀蘭',about:{p:['p8'],w:['w-000140'],e:[]},scans:0,kw:'碩士論文、銅、拓印'}),
  DMAKE({id:'d-000404',g:'pub',type:'期刊',lib:'periodical',title:'雕塑系通訊　第 30 期',titleEn:'Sculpture Department Newsletter, No. 30',credit:'雕塑學系學會 編',date:'2024-06',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',npages:'24 頁',isbn:'（系刊，無 ISSN）',copies:'5 冊',loc:'本系資料室 PE-030',abs:'本系系刊第 30 期，收錄教師專訪、課程紀錄與學生作品。',absEn:'',pub:'完全公開',holder:'雕塑學系',about:{p:[],w:[],e:[]},scans:24,kw:'系刊'})
 ];
@@ -497,21 +498,23 @@ const SUB_ORDER=['作品','藝評與報導','評論與報導','訪談','手稿�
 function subsOf(sid){ const its=ITEMS().filter(x=>x.ser===sid); const u=[...new Set(its.map(subOf).filter(Boolean))]; return u.length>1||(u[0]&&u[0]!=='作品')?SUB_ORDER.filter(x=>u.includes(x)):[]; }
 function dTypeTxt(x){ return en()?DT_EN[x]||x:x; }
 const ROLE_EN={作者:'author',受訪者:'interviewee',訪談者:'interviewer',編者:'editor'};
+const CREDIT_EN={'國立臺灣藝術大學雕塑學系 編':'Edited by the NTUA Department of Sculpture','雕塑學系學會 編':'Edited by the Sculpture Student Association','原報社記者':'Staff reporter','系辦攝影':'Department office'};
 function dAuthorLinks(d){
-  if(!d.authors.length) return esc(d.credit||t('不詳','Unknown'));
+  if(!d.authors.length) return esc((en()?CREDIT_EN[d.credit]:'')||d.credit||t('不詳','Unknown'));
   return d.authors.map(([pid,r])=>{const p=pById(pid);return `<a class="u" href="${L('p-'+pid)}">${zhs(pname(p))}</a>${r!=='作者'?`<span class="muted">${t('（'+r+'）',' ('+(ROLE_EN[r]||r)+')')}</span>`:''}`}).join(t('、',', '));
 }
-function dAuthorText(d){ return d.authors.length?d.authors.map(([pid,r])=>pname(pById(pid))+(r!=='作者'?t('（'+r+'）',' ('+(ROLE_EN[r]||r)+')'):'')).join(t('、',', ')):(d.credit||''); }
+function dAuthorText(d){ return d.authors.length?d.authors.map(([pid,r])=>pname(pById(pid))+(r!=='作者'?t('（'+r+'）',' ('+(ROLE_EN[r]||r)+')'):'')).join(t('、',', ')):(en()?(CREDIT_EN[d.credit]||d.credit||''):(d.credit||'')); }
 const limitedD=d=>d.pub==='校內限定';
 function accBadge(d){
   if(d.pub==='完全公開') return `<span class="acc full">${d.g==='pub'?(d.scans?t('可線上閱讀','Read online'):t('書目','Record')):t('線上全文','Full text online')}</span>`;
   if(limitedD(d)) return `<span class="acc camp">${t('全文限校內','Full text on campus')}</span>`;
   return `<span class="acc cat">${d.url?t('僅目錄・附原文連結','Record + link to source'):t('僅目錄','Record only')}</span>`;
 }
-function dSrc(d){ return [en()&&d.srcEn?d.srcEn:d.src,d.issue,d.pages].filter(Boolean).join(t('，',', ')); }
+function fmtU(x){ if(!en()||!x) return x||''; return String(x).replace(/^第 (\d+) 期$/,'No. $1').replace(/^頁 ([\d–-]+)$/,'pp. $1').replace(/^(\d+) 頁$/,'$1 pp.').replace(/^(\d+) 冊$/,'$1 copies').replace(/^(\d+) 分鐘$/,'$1 min').replace(/^([A-Z]\d+) 版$/,'p. $1').replace(/（相紙）/,' (photographic paper)').replace(/^A4，(\d+) 頁$/,'A4, $1 pp.'); }
+function dSrc(d){ return [en()&&d.srcEn?d.srcEn:d.src,fmtU(d.issue),fmtU(d.pages)].filter(Boolean).join(t('，',', ')); }
 function docLi(d){
-  const by=[dAuthorText(d), d.g==='pub'?[d.publisher,d.npages].filter(Boolean).join(t('，',', ')):dSrc(d), d.date].filter(Boolean).join(t('・',' · '));
-  return `<a class="dli" href="${L(d.id)}"><span class="ty">${esc(dTypeTxt(d.type))}</span><span class="ti">${en()?zhs(fzt(d.title,d.titleEn)):'〈'+esc(d.title)+'〉'}</span><span class="ac">${accBadge(d)}</span><span class="by">${zhs(by)}</span></a>`;
+  const by=[dAuthorText(d), d.g==='pub'?[en()?(d.publisherEn||'NTUA Department of Sculpture'):d.publisher,fmtU(d.npages)].filter(Boolean).join(t('，',', ')):dSrc(d), d.date].filter(Boolean).join(t('・',' · '));
+  return `<a class="dli" href="${L(d.id)}"><span class="ty">${esc(dTypeTxt(d.type))}</span><span class="ti">${dTitle(d)}</span><span class="ac">${accBadge(d)}</span><span class="by">${zhs(by)}</span></a>`;
 }
 function docsAbout(k,id){ return DOCS().filter(d=>(d.about[k]||[]).includes(id)).sort((a,b)=>b.yearN-a.yearN); }
 function docsBy(pid){ return DOCS().filter(d=>d.authors.some(a=>a[0]===pid&&a[1]!=='受訪者')).sort((a,b)=>b.yearN-a.yearN); }
@@ -601,12 +604,12 @@ const ROUTES=[]; // [標籤, hash]
 function pageList(){
   return [
    ['── 典藏區 ──',''],['典藏首頁','collections'],['搜尋與篩選結果','search'],['典藏集：教師檔案','c-teachers'],['系列：張明德（教師檔案）','s-t-p1'],['子系列：張明德 › 藝評與報導','u-t-p1.1'],['典藏集：畢業展','c-graduation'],['系列：2025「重量」','s-g-2025'],['典藏集：系史檔案','c-archive'],
-   ['── 文獻與藝評（12 月 10 日新增）──',''],['藝評與文章','writings'],['圖書資料','library'],['藝評：完全公開〈讓金屬呼吸〉','d-000001'],['藝評：校內限定〈火的筆跡〉','d-000002'],['展覽評論：僅列目錄〈材質如何記得時間〉','d-000003'],['專訪：系刊〈在程式與木紋之間〉','d-000005'],['手稿：〈山之息〉創作筆記','d-000006'],['口述歷史：陳國華教授（校內限定）','d-000007'],['圖錄：《重量》（含收錄文章）','d-000401'],['學位論文：僅列目錄','d-000403'],['校內全文〈火的筆跡〉','campus-d-000002'],['人物：黃靜宜（藝評人）','p-p20'],
+   ['── 文獻與藝評（12 月 10 日新增）──',''],['藝評與文章','writings'],['圖書資料','library'],['藝評：完全公開〈讓金屬呼吸〉','d-000001'],['藝評：校內限定〈火的筆跡〉','d-000002'],['展覽評論：僅列目錄〈材質如何記得時間〉','d-000003'],['專訪：系刊〈在程式與木紋之間〉','d-000005'],['手稿：「山之息」創作筆記','d-000006'],['新聞報導：僅列目錄（畢業展）','d-000004'],['策展論述：收錄於圖錄','d-000008'],['圖錄：《材質的時間》（老師主編）','d-000402'],['期刊：系刊第 30 期','d-000404'],['口述歷史：陳國華教授（校內限定）','d-000007'],['圖錄：《重量》（含收錄文章）','d-000401'],['學位論文：僅列目錄','d-000403'],['校內全文〈火的筆跡〉','campus-d-000002'],['校內影音：口述歷史','campus-d-000007'],['展覽：2023 教師聯展（含展覽評論）','e-e4'],['人物：黃靜宜（藝評人）','p-p20'],
    ['── 作品頁 ──',''],['作品：完整著錄〈山之息〉','w-000118'],['作品：僅列目錄〈沉積〉','w-000212'],['作品：只有基本資料〈靜默的木〉','w-000163'],['作品：著錄完成、審核中〈城市切片〉','w-000205'],['作品：校內限定〈窯變〉（公開頁）','w-000133'],['作品：已下架〈褶〉','w-000150'],
    ['── 校內專區（只在校內網路／VPN）──',''],['校內完整版〈窯變〉','campus-w-000133'],['校內專區首頁','campus'],
    ['── 人物與展覽 ──',''],['人物：張明德（教師，含藝評）','p-p1'],['人物：陳柏宇（系友→教師）','p-p9'],['人物索引','people'],['展覽：2025 畢業展「重量」','e-e1'],['展覽索引','exhibitions'],
    ['── 從官網進入 ──',''],['官網老師頁：張明德','faculty-p1'],['官網消息：畢業展落幕','news-n4'],['官網消息：劉雅文老師獲獎','news-n2'],
-   ['── 英文版 ──',''],['English: Breath of the Mountain','en-w-000118'],['English: Echo（說明待翻譯）','en-w-000120'],['English: Collections home','en-collections'],
+   ['── 英文版 ──',''],['English: Breath of the Mountain','en-w-000118'],['English: Echo（說明待翻譯）','en-w-000120'],['English: Collections home','en-collections'],['English: Writings','en-writings'],['English: Review (full text)','en-d-000001'],['English: Catalogue','en-d-000401'],
    ['── 說明 ──',''],['AAA 功能對照與試用路線','map']
   ];
 }
@@ -629,7 +632,7 @@ function pathFor(){
   if(r.startsWith('campus-')) return pre+'/campus/works/'+r.slice(7)+'/';
   if(r.startsWith('w-')) return pre+'/works/'+r+'/';
   if(r.startsWith('d-')) return pre+'/documents/'+r+'/';
-  if(r==='writings') return pre+'/collections/writings/'+(S.dt?'?type='+S.dt:'');
+  if(r==='writings') return pre+'/collections/writings/'+(S.dt?'?type='+(DT_EN[S.dt]||S.dt).toLowerCase().replace(/[^a-z]+/g,'-').replace(/-$/,''):'');
   if(r==='library') return pre+'/collections/library/'+(S.lc?S.lc+'/':'');
   if(r.startsWith('u-')){const [sid,i]=r.slice(2).split('.');const x=serById(sid);if(!x) return pre+'/';const sb=subsOf(sid)[+i];return pre+'/collections/'+x.c.slug+'/'+(x.s[0].startsWith('t-')?pById(x.s[3]).no:x.s[0].replace(/^[a-z]-/,''))+'/'+(SUBS[sb]?SUBS[sb][0]:'')+'/'}
   if(r.startsWith('p-')){const p=pById(r.slice(2));return pre+'/people/'+(p?p.no:'')+'/'}
@@ -676,6 +679,7 @@ function renderChrome(){
   const on=r==='collections'?'collections':r==='search'?'search':r==='writings'?'writings':r==='library'?'library':(r==='people'||r.startsWith('p-'))?'people':(r==='exhibitions'||r.startsWith('e-'))?'exhibitions':'';
   $('#subnav').hidden=official||r==='map';
   $('#subnav').innerHTML=`<div class="gut"><div class="wrap in"><span class="lbl">${t('作品與典藏資料庫','Collections')}</span>${sub.map(([k,l])=>`<a href="${L(k)}" class="${on===k?'on':''}" ${k==='search'?'data-clear="1"':''}>${l}</a>`).join('')}</div></div>`;
+  { const ao=$('#subnav .on'); if(ao&&window.innerWidth<700) ao.scrollIntoView({block:'nearest',inline:'center'}); }
   $('#foot').innerHTML=`<div><b style="color:var(--ink)">${t(ORG.zh,ORG.en)}</b><br>${t('22058 新北市板橋區大觀路一段 59 號','No. 59, Sec. 1, Daguan Rd., Banqiao, New Taipei City')}</div><div>${t('典藏資料的使用與授權問題，請洽系辦（見「聯絡我們」）。','For permission to use images, please contact the department office.')}</div><div class="mono">© ${ORG.en}</div>`;
   $('#addr').innerHTML=`<span>scp.ntua.edu.tw</span>${esc(pathFor())}`;
   document.documentElement.lang=en()?'en':'zh-Hant-TW';
@@ -910,7 +914,7 @@ V.ser=(sid,ui)=>{
     <div class="eyebrow">${u?t('子系列','Sub-series'):t('系列','Series')}</div>
     <h1 class="h-l">${u?esc(t(s[1]+' › '+u,s[2]+' › '+SUBS[u][1])):esc(fzt(s[1],s[2]))}</h1>
     <p class="summary">${esc(sum)}</p>
-    ${e?`<p style="font-size:14px">${t('展覽頁','Exhibition')}：<a class="u" href="${L('e-'+e.id)}">${esc(fzt(e.zh,e.en))}</a></p>`:''}
+    ${e?`<p style="font-size:14px">${t('展覽頁','Exhibition')}：<a class="u" href="${L('e-'+e.id)}">${esc(fzt(e.zh,e.en))}</a>${(()=>{const cats=LIBD().filter(o=>(o.about.e||[]).includes(e.id));return cats.length?`　${t('本屆圖錄','Catalogue')}：${cats.map(o=>`<a class="u" href="${L(o.id)}">${dTitle(o)}</a>`).join(t('、',', '))}`:''})()}</p>`:''}
     ${p?`<p style="font-size:14px">${t('人物頁','Person')}：<a class="u" href="${L('p-'+p.id)}">${esc(pname(p))}</a>${p.faculty?`　${t('官網老師頁','Faculty page')}：<a class="u" href="${L('faculty-'+p.id)}">${esc(pname(p))}</a>`:''}</p>`:''}
     ${subs.length&&!u?'':`<div class="toolbar"><div class="l"><b class="mono">${ws.length}</b> ${t('筆','records')}</div>${ws.every(isDoc)?'':`<span class="seg" role="group" aria-label="${t('檢視方式','View')}"><button type="button" data-view="grid" aria-pressed="${S.view==='grid'}">${t('圖像','Grid')}</button><button type="button" data-view="list" aria-pressed="${S.view==='list'}">${t('列表','List')}</button></span>`}</div>`}
     ${body}
@@ -1019,18 +1023,18 @@ V.campusHome=()=>{
   ${note('校內專區首頁只列校內限定作品，方便老師上課時直接找。它和後台放在同一台學校主機上，但對外網站本身仍然不設登入：能不能看，只看連線是不是來自校內網路或學校 VPN。')}`;
 };
 function forbidPage(){
-  const id=S.route.startsWith('campus-')?S.route.slice(7):'';
+  const id=S.route.startsWith('campus-')?S.route.slice(7):''; const isD=id.startsWith('d-');
   return `<div class="crumb"><span>${t('校內專區','Campus')}</span></div>
   ${note('這是<b>校外</b>的人打開校內專區時看到的說明頁（伺服器回應「403 禁止存取」）。依電算中心的防火牆設定，校外也可能根本連不上、等到連線逾時，而看不到這一頁；兩種都不會露出作品內容。把上方「模擬連線位置」切到「校內網路或學校 VPN」，就能看到校內完整版。')}
   <div class="forbid"><div class="code">403</div><h1 class="h-l">${t('這個頁面只在校內網路開放','This page is available on campus only')}</h1>
-  <p>${t('部分作品因授權只能在校內瀏覽。請在校內連線，或在校外先連上學校 VPN 後再重新整理本頁。','Some records may be viewed only on campus. Please connect from campus or via the university VPN and reload.')}</p>
-  <p class="muted" style="font-size:14px">${t('VPN 連線方式請見學校電算中心網站。校外仍可在公開網站查到作品名稱、創作者、年份與媒材。','See the computer center website for VPN instructions.')}</p>
-  ${id?`<p><a class="u" href="${L(id)}">${t('看這件作品的公開頁','View the public record')} →</a></p>`:`<p><a class="u" href="${L('collections')}">${t('回作品與典藏','Back to Works & Collections')}</a></p>`}</div>`;
+  <p>${isD?t('這篇文獻的全文因著作權人授權範圍，只在校內網路開放。請在校內連線，或在校外先連上學校 VPN 後再重新整理本頁。','The full text of this document is available on campus only. Please connect from campus or via the university VPN and reload.'):t('部分作品因授權只能在校內瀏覽。請在校內連線，或在校外先連上學校 VPN 後再重新整理本頁。','Some records may be viewed only on campus. Please connect from campus or via the university VPN and reload.')}</p>
+  <p class="muted" style="font-size:14px">${isD?t('VPN 連線方式請見學校電算中心網站。校外仍可在公開網站看到這篇的書目、出處與系上撰寫的摘要。','See the computer center website for VPN instructions. The record, source and abstract remain public.'):t('VPN 連線方式請見學校電算中心網站。校外仍可在公開網站查到作品名稱、創作者、年份與媒材。','See the computer center website for VPN instructions.')}</p>
+  ${id?`<p><a class="u" href="${L(id)}">${isD?t('看這篇文獻的公開頁','View the public record'):t('看這件作品的公開頁','View the public record')} →</a></p>`:`<p><a class="u" href="${L('collections')}">${t('回作品與典藏','Back to Works & Collections')}</a></p>`}</div>`;
 }
 function takedownPage(w){
   return `<div class="crumb"><a href="${L('collections')}">${t('作品與典藏','Works & Collections')}</a></div>
   ${note('這是<b>已下架</b>作品的樣子（對應後台情境：撤回授權後緊急下架）。網址保留，避免外部連結變成錯誤頁；不顯示作品名稱、姓名與圖片；人物頁、展覽頁、老師頁與搜尋都不再列出。這一頁會標示不讓搜尋引擎收錄。')}
-  <div class="takedown"><div class="eyebrow">${w.id.toUpperCase()}</div><h1 class="h-l">${t('此作品資料已不公開','This record is no longer public')}</h1><p class="muted">${t('應創作者要求或授權調整，本筆作品資料已不在網站上公開。如有疑問，請洽雕塑學系系辦。','At the request of the artist or due to a change in permissions, this record is no longer public.')}</p><p><a class="u" href="${L('collections')}">${t('回作品與典藏','Back to Works & Collections')}</a></p></div>`;
+  <div class="takedown"><div class="eyebrow">${w.id.toUpperCase()}</div><h1 class="h-l">${w.id.startsWith('d-')?t('此文獻資料已不公開','This record is no longer public'):t('此作品資料已不公開','This record is no longer public')}</h1><p class="muted">${w.id.startsWith('d-')?t('應著作權人要求或授權調整，本筆文獻已不在網站上公開。如有疑問，請洽雕塑學系系辦。','At the request of the copyright holder or due to a change in permissions, this record is no longer public.'):t('應創作者要求或授權調整，本筆作品資料已不在網站上公開。如有疑問，請洽雕塑學系系辦。','At the request of the artist or due to a change in permissions, this record is no longer public.')}</p><p><a class="u" href="${L('collections')}">${t('回作品與典藏','Back to Works & Collections')}</a></p></div>`;
 }
 /* ---------- 文獻頁 ---------- */
 const dq=d=>d.g==='pub'?['《','》']:['〈','〉'];
@@ -1039,7 +1043,7 @@ function dDate(d){ const x=String(d.date); if(en()) return yearEn(x); const m=x.
 function summaryDoc(d){
   const x=serById(d.ser), [a,b]=dq(d), who=dAuthorText(d)||d.credit;
   const ap=(d.about.p||[]).map(id=>pById(id).zh), aw=(d.about.w||[]).map(id=>'〈'+wById(id).title+'〉'), ae=(d.about.e||[]).map(id=>eById(id).zh);
-  const ab=ap.length?`，談論${ap.join('、')}${aw.length?'的'+aw.slice(0,2).join('、')+(aw.length>2?'等作品':''):''}`:(ae.length?`，談論${ae[0]}`:'');
+  const ab=d.type==='展覽評論'&&ae.length?`，評論${ae[0]}${aw.length?'，並討論'+aw.slice(0,2).join('、')+(aw.length>2?'等作品':''):''}`:ap.length?`，談論${ap.join('、')}${aw.length?'的'+aw.slice(0,2).join('、')+(aw.length>2?'等作品':''):''}`:(ae.length?`，談論${ae[0]}`:'');
   const where=d.col&&x?`，收錄於${DB.zh}「${x.c.zh}」典藏集`:(d.lib?`，收錄於${DB.zh}圖書資料`:'');
   let zh;
   if(d.g==='pub') zh=`${a}${d.title}${b}是${d.publisher} ${d.yearN} 年出版的${d.type}，共 ${String(d.npages).replace(' 頁','')} 頁${ab}${where}。`;
@@ -1057,9 +1061,16 @@ function dRights(d,campus){
   return {h:`© ${h}`,b:t(`著作權人已同意雕塑學系在網站刊登${d.g==='pub'?'本書的書目與電子版':'全文與掃描檔'}。`,`The copyright holders have agreed to the publication of the full text on this website.`)};
 }
 V.doc=(id,campus=false)=>{
-  const d=dById(id); if(!d) return notFound();
+  const d=dById(id); if(!d) return notFound(); const ab0=d.about||{};
+  const relD=(()=>{ const out=[], add=(o,why)=>{ if(o&&o.id!==d.id&&dVis(o)&&!D.some(z=>z===o&&z.inPub===d.id)&&!out.some(z=>z[0]===o)) out.push([o,why]); };
+    if(d.inPub) add(dById(d.inPub),t('收錄於','Published in'));
+    (d.rel||[]).forEach(id=>add(dById(id),t('同一篇的其他版本','Another version')));
+    (ab0.e||[]).forEach(e=>DOCS().filter(o=>(o.about.e||[]).includes(e)).forEach(o=>add(o,t('同一檔展覽','Same exhibition'))));
+    (ab0.w||[]).forEach(w=>DOCS().filter(o=>(o.about.w||[]).includes(w)).forEach(o=>add(o,t('談論同一件作品','Same work'))));
+    return out.slice(0,6); })();
+  const serOfE=(ab0.e||[]).map(e=>{ for(const c of C) for(const sr of c.series) if(sr[3]===e) return {c,s:sr}; return null; }).filter(Boolean);
   if(!dVis(d)) return takedownPage(d);
-  if(campus&&!limitedD(d)) return notFound();
+  if(campus&&!limitedD(d)) return `<div class="crumb"><a href="${L('campus')}">${t('校內專區','Campus')}</a></div><div class="forbid"><h1 class="h-l">${t('這篇沒有校內全文','No on-campus version')}</h1><p>${d.pub==='完全公開'?t('這篇的全文已在公開網站刊登，不需要到校內專區閱讀。','The full text is already public.'):t('這篇只提供目錄與摘要，校內也沒有全文。需要原文時請查原刊或洽系辦。','Only the record and abstract are available.')}</p><p><a class="u" href="${L(d.id)}">${t('看這篇文獻的公開頁','View the public record')} →</a></p></div>`;
   const x=serById(d.ser), lim=limitedD(d)&&!campus, lc=LIB.find(l=>l[0]===d.lib);
   const showScan=(d.pub==='完全公開'||campus)&&(d.scans||d.g==='av');
   const nP=Math.min(d.scans||1,4); if(S.img>=nP) S.img=0;
@@ -1071,21 +1082,22 @@ V.doc=(id,campus=false)=>{
     :`<div class="viewer"><div class="ph-none ph-small">${lim?t('全文與掃描檔只在校內網路或學校 VPN 開放。','Full text and scans on campus only.'):d.g==='pub'?t('目前只提供書目，實體書可在存放位置查閱。','Record only.'):t('尚未取得刊登全文的同意，只提供目錄與摘要。','Record and abstract only.')}</div></div>`;
   const ab=d.about||{};
   const fields=[
+    ...(d.lib&&serOfE.length?[[t('相關典藏系列','Related series'),serOfE.map(x=>`<a href="${L('s-'+x.s[0])}">${esc(fzt(x.c.zh,x.c.en))} › ${esc(fzt(x.s[1],x.s[2]))}</a>`).join(t('、',', '))]]:[]),
     [t('文獻編號','Record no.'),`<span class="mono">${d.id.toUpperCase()}</span>`],
     [t('文獻類型','Type'),esc(dTypeTxt(d.type))+`<span class="muted">${t('（'+DG[d.g][0]+'）',' ('+DG[d.g][1]+')')}</span>`],
-    [d.g==='av'?t('受訪／訪談','People'):d.g==='pub'&&!d.authors.length?t('編者','Editor'):t('作者','Author'),dAuthorLinks(d)],
+    [d.g==='av'?t('受訪／訪談','People'):d.g==='pub'?t('編者','Editor'):t('作者','Author'),dAuthorLinks(d)],
     [d.g==='pub'?t('出版年','Published'):t('日期','Date'),`<span class="mono">${esc(dDate(d))}</span>`],
     d.src?[t('刊名／出處','Source'),zhs(en()&&d.srcEn?d.srcEn:d.src)+(d.inPub?`（<a href="${L(d.inPub)}">${t('看這本書目','View record')}</a>）`:'')]:null,
-    d.issue?[t('卷期','Issue'),esc(d.issue)]:null,
-    d.pages?[t('頁碼／版次','Pages'),esc(d.pages)]:null,
+    d.issue?[t('卷期','Issue'),esc(fmtU(d.issue))]:null,
+    d.pages?[t('頁碼／版次','Pages'),esc(fmtU(d.pages))]:null,
     d.publisher?[t('出版者','Publisher'),zhs(d.publisher)]:null,
     d.place?[t('出版地','Place'),zhs(d.place)]:null,
-    d.npages?[t('頁數','Pages'),esc(d.npages)]:null,
+    d.npages?[t('頁數','Pages'),esc(fmtU(d.npages))]:null,
     d.isbn?[t('ISBN／ISSN','ISBN / ISSN'),`<span class="mono">${esc(d.isbn)}</span>`]:null,
-    d.copies?[t('館藏冊數','Copies'),esc(d.copies)]:null,
+    d.copies?[t('館藏冊數','Copies'),esc(fmtU(d.copies))]:null,
     d.loc?[t('存放位置','Location'),zhs(d.loc)]:null,
-    d.dims?[t('尺寸／頁數','Extent'),esc(d.dims)]:null,
-    d.dur?[t('長度','Duration'),esc(d.dur)+t('・附逐字稿','; transcript')]:null,
+    d.dims?[t('尺寸／頁數','Extent'),esc(fmtU(d.dims))]:null,
+    d.dur?[t('長度','Duration'),esc(fmtU(d.dur))+t('・附逐字稿','; transcript')]:null,
     d.origLoc?[t('原件保存','Original'),zhs(d.origLoc)]:null,
     [t('語言','Language'),esc(t(d.lang,d.lang.replace('中文','Chinese').replace('英文','English')))],
     (ab.p||[]).length?[t('談論人物','About'),ab.p.map(id=>`<a href="${L('p-'+id)}">${zhs(pname(pById(id)))}</a>`).join(t('、',', '))]:null,
@@ -1109,7 +1121,7 @@ V.doc=(id,campus=false)=>{
   <article class="docpage">
     ${viewer}
     <div style="min-width:0">
-      <div class="eyebrow">${campus?t('校內全文','On-campus full text'):esc(dTypeTxt(d.type))}・${d.id.toUpperCase()}</div>
+      <div class="eyebrow">${campus?t('校內全文','On-campus full text'):esc(dTypeTxt(d.type))}${t('・',' · ')}${d.id.toUpperCase()}</div>
       <h1 class="wt">${dTitle(d)}</h1>
       ${en()?(d.titleEn?`<p class="wt-en" lang="zh-Hant">${esc(d.title)}</p>`:`<p class="wt-en">${TIP}</p>`):(d.titleEn?`<p class="wt-en">${esc(d.titleEn)}</p>`:'')}
       <p class="summary" style="margin-top:14px">${esc(summaryDoc(d))}</p>
@@ -1120,13 +1132,14 @@ V.doc=(id,campus=false)=>{
       ${lim?`<div class="box campusbox"><h3>${d.g==='av'?t('影音與逐字稿限校內','Video on campus only'):t('全文限校內閱讀','Full text on campus only')}</h3><p style="margin:0 0 10px">${t('在校內網路，或在校外連上學校 VPN 後，可以打開校內全文。','Open the on-campus version on the campus network or VPN.')}</p><a class="btn" href="${L('campus-'+d.id)}">${d.g==='av'?t('開啟校內影音','Open on campus'):t('開啟校內全文','Open full text on campus')} →</a><p class="muted mono" style="font-size:12px;margin:8px 0 0">${SITE}${(en()?'/en':'')}/campus/documents/${d.id}/</p></div>`:''}
       ${!campus&&d.pub==='僅列目錄'&&d.g!=='pub'?`<div class="box"><h3>${t('原文出處','Original source')}</h3><p style="margin:0">${zhs(dSrc(d)||d.src)}${d.date?t('，',', ')+esc(dDate(d)):''}</p>${d.url?`<p style="margin:6px 0 0"><span class="u" style="color:var(--link)">${t('前往原刊網站閱讀原文','Read at the original publisher')} ↗</span> <span class="muted" style="font-size:12px">${t('（外部網站，示意）','(external, sample)')}</span></p>`:''}</div>`:''}
       ${d.g==='pub'&&d.url?`<div class="box"><h3>${t('全文','Full text')}</h3><p style="margin:0"><span class="u" style="color:var(--link)">${t('臺灣博碩士論文知識加值系統','National thesis database')} ↗</span> <span class="muted" style="font-size:12px">${t('（外部網站，示意；全文依作者授權）','(external, sample)')}</span></p></div>`:''}
-      ${contains.length?`<h2 class="h-m" style="font-size:17px">${t('收錄的文章（目次）','Contents')}</h2><ul class="toc">${contains.map(o=>`<li><a class="u" href="${L(o.id)}">〈${esc(o.title)}〉</a><span class="muted">${esc(dAuthorText(o))}・${esc(o.pages||'')}</span></li>`).join('')}</ul>`:''}
+      ${contains.length?`<h2 class="h-m" style="font-size:17px">${t('收錄的文章（目次）','Contents')}</h2><ul class="toc">${contains.map(o=>`<li><a class="u" href="${L(o.id)}">${dTitle(o)}</a><span class="muted">${esc(dAuthorText(o))}${o.pages?t('・',' · ')+esc(fmtU(o.pages)):''}</span></li>`).join('')}</ul>`:''}
       <div class="box"><h3>${t('授權與使用：','Rights: ')}${zhs(rt.h)}</h3><p style="margin:0 0 6px">${esc(rt.b)}</p>
         <details><summary>${t('這是什麼意思？','What does this mean?')}</summary><p style="margin:6px 0 0">${t('你可以瀏覽、分享這個網頁的連結，也可以在報告或研究中引用並註明出處。若要轉載全文或掃描圖片，需要另外取得撰文者與原刊物同意，請洽雕塑學系系辦。本網站不提供線上申請表單。','You may view and share this page and cite it with attribution. To republish the text or scans, please contact the department office.')}</p></details></div>
       ${campus?'':`<div class="box"><h3>${t('引用這筆文獻','Cite this record')} <span class="badge p2">${t('第二優先','Priority 2')}</span></h3><div class="cite" id="citeTxt">${esc(cite)}</div><button class="btn sm" type="button" data-copy="cite">${t('複製引用格式','Copy citation')}</button></div>`}
       <p class="src">${t('資料來源：','Source: ')}${t(ORG.zh,ORG.en)}${t('・最後更新 ',' · Last updated ')}<span class="mono">2026-12-10</span>${t('・固定網址 ',' · Permanent link ')}<span class="mono">${SITE}${durl}</span></p>
     </div>
   </article>
+  ${!campus&&relD.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('相關文獻','Related documents')} <span class="muted mono" style="font-size:13px;font-weight:400">${relD.length}</span></h2><span class="muted" style="font-size:13px">${t('收錄於、同一篇的其他版本，以及談論同一檔展覽或同一件作品的文獻','Published in, other versions, and documents on the same exhibition or work')}</span></div><div class="dlist">${relD.map(([o,why])=>docLi(o).replace('<span class="ty">',`<span class="ty">${esc(why)}<br>`)).join('')}</div></section>`:''}
   ${!campus&&(ab.w||[]).length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('這篇談到的作品','Works discussed')}</h2></div><div class="grid sm">${ab.w.map(wById).filter(w=>w&&!hidden(w)).map(card).join('')}</div></section>`:''}`;
 };
 V.campusDoc=(id)=>{ if(!inCampus()) return forbidPage(); return V.doc(id,true); };
@@ -1190,11 +1203,16 @@ V.person=(pid)=>{
     ${basic.length?`<p class="muted" style="font-size:14px;margin-top:14px">${t('其他作品（典藏資料整理中）：','Other works (being catalogued): ')}${basic.map(w=>`<a class="u" href="${L(w.id)}">${en()?zhs(fzt(w.title,w.titleEn)):'〈'+esc(w.title)+'〉'}</a>`).join(t('、',', '))}</p>`:''}
     ${assist.length?`<p class="muted" style="font-size:14px">${t('指導或協力的作品：','Works advised or assisted: ')}${assist.map(w=>`<a class="u" href="${L(w.id)}">${en()?zhs(fzt(w.title,w.titleEn)):'〈'+esc(w.title)+'〉'}</a>（${esc(t(w.creators.find(c=>c[0]===pid)[1],{指導老師:'advisor',協力:'collaborator'}[w.creators.find(c=>c[0]===pid)[1]]))}）`).join(t('、',', '))}</p>`:''}
   </section>`:''}
-  ${(()=>{const ab=docsAbout('p',pid), by=docsBy(pid), iv=DOCS().filter(d=>d.authors.some(a=>a[0]===pid&&a[1]==='受訪者'));
-    return (ab.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('藝評與報導','Reviews & press')} <span class="muted mono" style="font-size:13px;font-weight:400">${ab.length}</span></h2><a class="u" href="${L('search')}" data-creator="${p.id}">${t('用篩選條件查看','Open in search')} →</a></div><div class="dlist">${ab.map(docLi).join('')}</div></section>`:'')
+  ${(()=>{const mine=d=>d.authors.some(a=>a[0]===pid), roleOf=d=>(d.authors.find(a=>a[0]===pid)||[])[1];
+    const ab=docsAbout('p',pid).filter(d=>d.g==='article'&&!mine(d)),
+      by=docsBy(pid).filter(d=>d.g!=='pub'&&d.g!=='av'&&roleOf(d)==='作者'),
+      iv=DOCS().filter(d=>d.authors.some(a=>a[0]===pid&&(a[1]==='受訪者'||a[1]==='訪談者'))).sort((a,b)=>b.yearN-a.yearN),
+      pubs=DOCS().filter(d=>d.g==='pub'&&((d.about.p||[]).includes(pid)||mine(d))).sort((a,b)=>b.yearN-a.yearN);
+    return (ab.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('藝評與報導','Reviews & press')} <span class="muted mono" style="font-size:13px;font-weight:400">${ab.length}</span></h2><a class="u" href="${L('search')}" data-creator="${p.id}" data-kindgod="1">${t('用篩選條件查看','Open in search')} →</a></div><div class="dlist">${ab.map(docLi).join('')}</div></section>`:'')
+     +(pubs.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('圖錄與出版品','Catalogues & publications')} <span class="muted mono" style="font-size:13px;font-weight:400">${pubs.length}</span></h2></div><div class="dlist">${pubs.map(docLi).join('')}</div></section>`:'')
      +(by.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('撰寫的文章與文獻','Writings by this person')} <span class="muted mono" style="font-size:13px;font-weight:400">${by.length}</span></h2></div><div class="dlist">${by.map(docLi).join('')}</div></section>`:'')
-     +(iv.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('受訪與口述歷史','Interviews & oral history')}</h2></div><div class="dlist">${iv.map(docLi).join('')}</div></section>`:'')
-     +(ab.length||by.length?note('文獻和作品一樣<b>自動彙整</b>：別人寫這個人的藝評與報導（文獻的「談論人物」）、這個人自己寫的文章或手稿（文獻的「作者」），只要在後台建立一次關聯，人物頁、官網老師頁都會出現。'):'');})()}
+     +(iv.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('訪談與口述歷史','Interviews & oral history')} <span class="muted mono" style="font-size:13px;font-weight:400">${iv.length}</span></h2></div><div class="dlist">${iv.map(docLi).join('')}</div></section>`:'')
+     +(ab.length||by.length?note('文獻和作品一樣<b>自動彙整</b>，依關係分區：「藝評與報導」是<b>別人</b>寫這個人的文章（文獻的「談論人物」）；「撰寫的文章與文獻」是這個人自己寫的；「圖錄與出版品」是收錄或由他編輯的書；「訪談與口述歷史」是他受訪或擔任訪談者。官網老師頁的「藝評與報導」與這裡第一區是同一份清單。'):'');})()}
   ${exhs.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('展覽','Exhibitions')}</h2></div><div class="tw"><table class="tbl"><thead><tr><th>${t('年份','Year')}</th><th>${t('展覽','Exhibition')}</th><th>${t('地點','Venue')}</th><th>${t('角色','Role')}</th></tr></thead><tbody>${exhs.map(e=>`<tr><td class="mono">${e.start.slice(0,4)}</td><td><a class="u" href="${L('e-'+e.id)}">${esc(fzt(e.zh,e.en))}</a></td><td>${esc(t(e.place,e.placeEn))}</td><td class="nw">${e.curator===pid?t('策展／指導','Curator / advisor'):t('參展','Exhibitor')}</td></tr>`).join('')}</tbody></table></div></section>`:''}
   ${note('對應 AAA 的人物頁（例如張義共 1,118 項，跨檔案與圖書館館藏）：同一個人的作品、文獻與展覽<b>自動彙整</b>，不需要另外維護清單。')}`;
 };
@@ -1260,7 +1278,7 @@ V.faculty=(pid)=>{
 
     ${note('代表作由老師提出、編輯在後台勾選，<b>最多 6 件</b>。點作品會進入同一個作品網址 /works/w-……/；按「查看全部」會打開典藏搜尋，並帶好「創作者＝這位老師」的篩選條件。只有基本資料的〈靜默的木〉也能當代表作。〈共生：金屬與土〉有張老師的名字，但典藏資料還在整理、授權待確認，所以不在「全部作品」裡，也不放在代表作。')}
   </section>
-  ${(()=>{const ds=docsAbout('p',pid).filter(d=>d.g==='article'), mine=docsBy(pid).filter(d=>d.g==='article');return ds.length||mine.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('藝評與報導','Reviews & press')}</h2><a class="u" href="${L('s-t-'+pid)}">${t('在典藏資料庫查看老師的檔案','View the archive')} →</a></div><div class="dlist">${ds.slice(0,5).map(docLi).join('')}</div>${mine.length?`<h3 class="subh">${t('老師撰寫的文章','Writings by '+pname(p))}</h3><div class="dlist">${mine.slice(0,5).map(docLi).join('')}</div>`:''}${note('官網老師頁的「藝評與報導」讀的是典藏資料庫的文獻：文獻的「談論人物」選了這位老師，就會出現在這裡（最多 5 篇，依日期新到舊），點進去是文獻頁 /documents/d-……/。老師不需要另外維護一份藝評清單。')}</section>`:''})()}`;
+  ${(()=>{const ds=docsAbout('p',pid).filter(d=>d.g==='article'&&!d.authors.some(a=>a[0]===pid)), mine=docsBy(pid).filter(d=>d.g==='article');return ds.length||mine.length?`<section class="sec"><div class="sec-h"><h2 class="h-m">${t('藝評與報導','Reviews & press')} <span class="muted mono" style="font-size:13px;font-weight:400">${ds.length}</span></h2><span><a class="u" href="${L('p-'+pid)}">${t(`看全部 ${ds.length} 篇與老師的完整檔案`,`All ${ds.length} and the full archive`)} →</a></span></div><div class="dlist">${ds.slice(0,5).map(docLi).join('')}</div>${mine.length?`<h3 class="subh">${t('老師撰寫的文章','Writings by '+pname(p))}</h3><div class="dlist">${mine.slice(0,5).map(docLi).join('')}</div>`:''}${note('官網老師頁的「藝評與報導」讀的是典藏資料庫的文獻：文獻的「談論人物」選了這位老師，就會出現在這裡（最多 5 篇，依日期新到舊），點進去是文獻頁 /documents/d-……/。老師不需要另外維護一份藝評清單。')}</section>`:''})()}`;
 };
 V.news=(nid)=>{
   const n=NEWS.find(x=>x.id===nid); if(!n) return notFound();
@@ -1378,7 +1396,7 @@ function geoData(){
       {'@type':'Collection','@id':abs(pre+'/collections/#collection'),'name':t(DB.zh,DB.en),'collectionSize':all.length+DOCS().length,'publisher':{'@id':SITE+'/#org'},'hasPart':C.map(c=>({'@type':'Collection','@id':idC(c),'name':fzt(c.zh,c.en),'url':abs(colPath(c))}))},
       ORG_LD, crumbLD([HOME,[title,pre+'/collections/']])];
   } else if(r==='search'){
-    const res=results(); title=t('搜尋典藏','Search'); summary=t(`符合條件的典藏作品共 ${res.length} 筆。`,`${res.length} results.`); noindex=true;
+    const res=results(); title=t('搜尋典藏','Search'); summary=t(`符合條件的典藏資料（作品與文獻）共 ${res.length} 筆。`,`${res.length} results.`); noindex=true;
     graph=[page('SearchResultsPage',{'name':title,'mainEntity':{'@type':'ItemList','numberOfItems':res.length,'itemListElement':res.slice(0,10).map((w,i)=>({'@type':'ListItem','position':i+1,'url':abs(pre+(isDoc(w)?'/documents/':'/works/')+w.id+'/')}))}}),crumbLD([HOME,ROOT,[title,pre+'/collections/search/']])];
   } else if(r.startsWith('d-')||r.startsWith('campus-d-')){
     const d=dById(r.replace(/^campus-/,'')); if(!d) return null;
@@ -1387,18 +1405,20 @@ function geoData(){
     const auth=d.authors.filter(a=>a[1]==='作者'||a[1]==='訪談者').map(a=>personRef(pById(a[0])));
     const ty=dLdType(d);
     const node={'@type':(d.col&&d.g!=='article'?['ArchiveComponent',ty]:ty),'@id':idD(d),'name':title,...(en()?(d.titleEn?{'alternateName':d.title}:{}):(d.titleEn?{'alternateName':d.titleEn}:{})),'url':abs(PRE()+'/documents/'+d.id+'/'),'identifier':d.id.toUpperCase(),'inLanguage':d.lang.includes('英文')?['zh-Hant','en']:'zh-Hant',
-      ...(auth.length?{'author':auth}:{'creditText':d.credit}),
-      [ty==='NewsArticle'||ty==='Review'||ty==='Article'?'datePublished':'dateCreated']:String(d.date),
+      ...(auth.length?{'author':auth}:(d.authors.length?{}:{'creditText':en()?(CREDIT_EN[d.credit]||d.credit):d.credit})),
+      [ty==='NewsArticle'||ty==='Review'||ty==='Article'?'datePublished':'dateCreated']:String(d.date).replace(/^約\s*/,''),
       'abstract':en()&&d.absEn?d.absEn:d.abs,'genre':dTypeTxt(d.type),
-      ...(d.src&&d.g==='article'?{'isPartOf':d.inPub?dRef(dById(d.inPub)):{'@type':'Periodical','name':d.src.replace(/（.*?）/,'')}}:{}),
+
       ...(d.pages&&d.g==='article'?{'pagination':d.pages.replace('頁 ','')}:{}),
       ...(d.g==='pub'?{'publisher':{'@type':'Organization','name':d.publisher},'numberOfPages':parseInt(d.npages,10)||undefined,...(/^\d/.test(d.isbn||'')?{'isbn':d.isbn.replace(/（.*?）/,'')}:{})}:{}),
-      ...(ty==='Review'?{'itemReviewed':(ab.w||[]).length?ab.w.map(id=>wRef(wById(id))):(ab.e||[]).map(id=>({'@type':'ExhibitionEvent','@id':idE(eById(id)),'name':fzt(eById(id).zh,eById(id).en)}))}:{}),
+      ...(ty==='Review'?{'itemReviewed':(d.type!=='展覽評論'||!(ab.e||[]).length)&&(ab.w||[]).length?ab.w.map(id=>wRef(wById(id))):(ab.e||[]).map(id=>({'@type':'ExhibitionEvent','@id':idE(eById(id)),'name':fzt(eById(id).zh,eById(id).en)}))}:{}),
       ...((ab.p||[]).length?{'about':ab.p.map(id=>personRef(pById(id)))}:{}),
-      ...((ab.w||[]).length&&ty!=='Review'?{'mentions':ab.w.map(id=>wRef(wById(id)))}:{}),
+      ...((ab.w||[]).length&&(ty!=='Review'||(d.type==='展覽評論'&&(ab.e||[]).length))?{'mentions':ab.w.map(id=>wRef(wById(id)))}:{}),
+      ...(d.g==='pub'&&(ab.e||[]).length?{'about':(ab.p||[]).map(id=>personRef(pById(id))).concat(ab.e.map(id=>({'@type':'ExhibitionEvent','@id':idE(eById(id)),'name':fzt(eById(id).zh,eById(id).en)})))}:{}),
+      ...(d.authors.some(a=>a[1]==='編者')?{'editor':d.authors.filter(a=>a[1]==='編者').map(a=>personRef(pById(a[0])))}:{}),
       ...(d.g==='av'?{'duration':'PT'+parseInt(d.dur,10)+'M'}:{}),
       ...(d.col?{'holdingArchive':{'@id':SITE+'/#org'}}:{}),
-      ...(x?{'isPartOf':{'@type':'Collection','@id':idS(x),'name':fzt(x.s[1],x.s[2])}}:{}),
+      ...((()=>{const parts=[...(d.src&&d.g==='article'?[d.inPub?dRef(dById(d.inPub)):{'@type':'Periodical','name':d.src.replace(/（.*?）/,'')}]:[]),...(x?[{'@type':'Collection','@id':idS(x),'name':fzt(x.s[1],x.s[2])}]:[])];return parts.length?{'isPartOf':parts.length===1?parts[0]:parts}:{}})()),
       ...(d.pub==='完全公開'&&d.text.length&&!en()?{'text':d.text.join('\n')}:{}),
       'copyrightNotice':'© '+(d.holder||''),'provider':{'@id':SITE+'/#org'},'dateModified':'2026-12-10'};
     if(r.startsWith('campus-')){ noindex=true; graph=[page('WebPage',{'name':title})]; const c0=JSON.parse(JSON.stringify({'@context':'https://schema.org','@graph':graph})); return {ld:c0,summary,title,noindex,canonical:abs(pathFor()),alt:[],campus:true}; }
@@ -1510,10 +1530,16 @@ function applyGeo(){
 
 /* =================== 繪製與事件 =================== */
 let lastRoute='';
+function enPunct(root){
+  if(!en()||!root) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const el=n.parentElement; if(!el||el.closest('[lang="zh-Hant"],pre,script,style,.note')) return NodeFilter.FILTER_REJECT; return /[\u3400-\u9fff]/.test(n.nodeValue)||!/[：・、；（）〈〉《》，　]/.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{ n.nodeValue=n.nodeValue.replace(/：\s*/g,': ').replace(/・/g,' · ').replace(/、/g,', ').replace(/；/g,'; ').replace(/，/g,', ').replace(/（/g,' (').replace(/）/g,')').replace(/[〈《]/g,'“').replace(/[〉》]/g,'”').replace(/　/g,'   ').replace(/^ \(/,'('); });
+}
 function render(){
   renderChrome();
   const r=S.route; let html;
-  if(r!==lastRoute){ S.img=0; S.view='grid'; lastRoute=r; }
+  if(r!==lastRoute){ S.img=0; S.view=(window.innerWidth<700&&r==='search')?'list':'grid'; lastRoute=r; }
   if(r==='collections') html=V.collections();
   else if(r==='search') html=V.search();
   else if(r==='people') html=V.people();
@@ -1534,7 +1560,7 @@ function render(){
   else if(r.startsWith('faculty-')) html=V.faculty(r.slice(8));
   else if(r.startsWith('news-')) html=V.news(r.slice(5));
   else html=notFound();
-  $('#main').innerHTML=html;
+  $('#main').innerHTML=html; enPunct($('#main'));
   document.body.classList.toggle('nonotes',!S.notes);
   const md=$('#mfd'); if(md) md.addEventListener('toggle',()=>{S.mOpen=md.open});
   applyGeo();
@@ -1543,13 +1569,16 @@ function resetF(){ S.q=''; S.kind='all'; S.f={col:[],type:[],media:[],role:[],fr
 function toSearch(fn){ resetF(); fn&&fn(); S.sort='rel'; S.mOpen=false; if(S.route==='search') render(); go('search'); }
 
 document.addEventListener('click',ev=>{
+  const nav=ev.target.closest('a[href^="#"]');
+  if(nav&&!('dt' in nav.dataset)&&!('lc' in nav.dataset)){ const h=nav.getAttribute('href').slice(1).replace(/^en-/,''); if(h==='writings') S.dt=''; if(h==='library') S.lc=''; }
   const a=ev.target.closest('[data-q],[data-media],[data-dec],[data-creator],[data-sort],[data-type],[data-col]');
-  if(a&&!a.matches('input')){
+  if(a&&!a.matches('input')&&!a.dataset.kindgod){
     ev.preventDefault();
     const d=a.dataset;
     toSearch(()=>{ if(d.q) S.q=d.q; if(d.media) S.f.media=[d.media]; if(d.type) S.f.type=[d.type]; if(d.col) S.f.col=[d.col]; if(d.dec){S.f.from=d.dec;S.f.to=String(+d.dec+9)} if(d.creator) S.f.creator=d.creator; if(d.kindw) S.kind='work'; if(d.sort) S.sort=d.sort; });
     return;
   }
+  const kgd=ev.target.closest('[data-kindgod]'); if(kgd){ ev.preventDefault(); toSearch(()=>{S.kind='doc'; S.f.creator=kgd.dataset.creator;}); return; }
   const kg=ev.target.closest('[data-kindgo]'); if(kg){ ev.preventDefault(); toSearch(()=>{S.kind=kg.dataset.kindgo;}); return; }
   const kd=ev.target.closest('[data-kind]'); if(kd){ S.kind=kd.dataset.kind; S.f.type=[];S.f.media=[];S.f.role=[];S.f.dtype=[];S.f.acc=[]; S.view=(S.kind==='doc'||S.kind==='lib')?'list':'grid'; render(); return; }
   const dtl=ev.target.closest('[data-dt]'); if(dtl){ ev.preventDefault(); S.dt=dtl.dataset.dt; render(); return; }
