@@ -954,7 +954,7 @@ V.work=(id,campus=false)=>{
      <div class="cap">${t('圖','Fig.')} ${S.img+1}${t('／','/')}${nImg}${t('　',' · ')}${views[S.img]}${t('・攝影：',' · Photo: ')}${en()?zhs(PHOTO_EN[w.photog]||w.photog):esc(w.photog)}</div></div>`
    : `<div class="viewer"><div class="ph-none ph-small">${lim?t('校內限定：圖片只在校內網路或學校 VPN 開放。','On-campus only: images are available on the campus network or VPN.'):t('授權確認中，暫不顯示圖片。','Image withheld pending permission.')}</div></div>`;
   const rt=rightsText(w);
-  const cite=t(`${creatorText(w,true)}，《${w.title}》，${w.year}${w.medium?'，'+w.medium:''}。${ORG.zh}${DB.zh.replace('雕塑學系','')}，${SITE}/works/${w.id}/（2026 年 12 月 10 日瀏覽）。`,`${creatorText(w,true)}, ${w.titleEn||w.title}, ${w.year}${w.medium?', '+MEDIA_EN[w.medium]:''}. ${DB.en}, ${ORG.en}. ${SITE}/en/works/${w.id}/ (accessed 10 December 2026).`);
+  const cite=t(`${creatorText(w,true)}，〈${w.title}〉，${w.year}${w.medium?'，'+w.medium:''}。${ORG.zh}${DB.zh.replace('雕塑學系','')}，${SITE}/works/${w.id}/（2026 年 12 月 10 日瀏覽）。`,`${creatorText(w,true)}, ${w.titleEn||w.title}, ${w.year}${w.medium?', '+MEDIA_EN[w.medium]:''}. ${DB.en}, ${ORG.en}. ${SITE}/en/works/${w.id}/ (accessed 10 December 2026).`);
   const rel=COLL().filter(o=>o.id!==w.id&&(o.creators.some(c=>w.creators.some(d=>d[0]===c[0]))||(w.exh&&o.exh===w.exh)||(w.medium&&o.medium===w.medium))).slice(0,4);
   const fields = full?[
     [t('典藏編號','Record no.'),`<span class="mono">${w.id.toUpperCase()}</span>`],
@@ -1085,7 +1085,7 @@ V.doc=(id,campus=false)=>{
     ...(d.lib&&serOfE.length?[[t('相關典藏系列','Related series'),serOfE.map(x=>`<a href="${L('s-'+x.s[0])}">${esc(fzt(x.c.zh,x.c.en))} › ${esc(fzt(x.s[1],x.s[2]))}</a>`).join(t('、',', '))]]:[]),
     [t('文獻編號','Record no.'),`<span class="mono">${d.id.toUpperCase()}</span>`],
     [t('文獻類型','Type'),esc(dTypeTxt(d.type))+`<span class="muted">${t('（'+DG[d.g][0]+'）',' ('+DG[d.g][1]+')')}</span>`],
-    [d.g==='av'?t('受訪／訪談','People'):d.g==='pub'?t('編者','Editor'):t('作者','Author'),dAuthorLinks(d)],
+    [d.g==='av'?t('受訪／訪談','People'):d.g==='pub'&&d.authors.every(x=>x[1]==='編者')?t('編者','Editor'):t('作者','Author'),dAuthorLinks(d)],
     [d.g==='pub'?t('出版年','Published'):t('日期','Date'),`<span class="mono">${esc(dDate(d))}</span>`],
     d.src?[t('刊名／出處','Source'),zhs(en()&&d.srcEn?d.srcEn:d.src)+(d.inPub?`（<a href="${L(d.inPub)}">${t('看這本書目','View record')}</a>）`:'')]:null,
     d.issue?[t('卷期','Issue'),esc(fmtU(d.issue))]:null,
@@ -1110,7 +1110,7 @@ V.doc=(id,campus=false)=>{
   ].filter(Boolean);
   const contains=D.filter(o=>o.inPub===d.id&&dVis(o));
   const rt=dRights(d,campus);
-  const cite=t(`${dAuthorText(d).replace(/（.*?）/g,'')||d.credit}，${dq(d)[0]}${d.title}${dq(d)[1]}，${[d.src,d.issue,d.pages,d.publisher].filter(Boolean).join('，')}，${d.date}。${ORG.zh}作品與典藏資料庫，${SITE}/documents/${d.id}/（2026 年 12 月 10 日瀏覽）。`,`${dAuthorText(d)}, "${d.titleEn||d.title}", ${d.date}. ${DB.en}, ${SITE}/en/documents/${d.id}/, accessed 10 December 2026.`);
+  const cite=t(`${dAuthorText(d).replace(/（.*?）/g,'')||d.credit}，${dq(d)[0]}${d.title}${dq(d)[1]}，${[d.src,d.issue,d.pages,d.publisher,d.date].filter(Boolean).join('，')}。${ORG.zh}作品與典藏資料庫，${SITE}/documents/${d.id}/（2026 年 12 月 10 日瀏覽）。`,`${dAuthorText(d)}, "${d.titleEn||d.title}", ${d.date}. ${DB.en}, ${SITE}/en/documents/${d.id}/, accessed 10 December 2026.`);
   const durl=(en()?'/en':'')+(campus?'/campus':'')+'/documents/'+d.id+'/';
   return `<div class="crumb">${crumb}</div>
   ${campus?`<div class="cband"><b>${t('校內限定','ON CAMPUS')}</b><span>${t('本頁只在校內網路與學校 VPN 開放，供校內教學與研究閱讀。請勿下載、截圖轉傳。','Available only on the campus network and university VPN.')}</span></div>`:''}
