@@ -68,7 +68,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .site-nav .lang a.on{color:var(--ink);border:0;font-weight:500}
 .subnav{border-bottom:1px solid var(--line);background:var(--soft)}
 .subnav .in{display:flex;gap:22px;overflow-x:auto;padding-block:9px;font-size:14px;align-items:baseline;scrollbar-width:thin}
-@media (max-width:700px){.subnav .in{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
+@media (max-width:700px){.subnav .in{flex-wrap:wrap;gap:6px 16px;overflow-x:visible}.subnav .lbl{flex-basis:100%}}
 .subnav .in a{white-space:nowrap;color:var(--muted)}
 .subnav .in a.on{color:var(--ink);font-weight:500}
 .subnav .lbl{font-family:var(--serif);font-weight:600;color:var(--ink);margin-right:6px;white-space:nowrap}
@@ -410,7 +410,7 @@ const LOC_EN={'作者自藏':'Collection of the artist','本系典藏室':'Depar
 const PHOTO_EN={'系辦攝影':'Department office','拍攝者不詳':'Photographer unknown','典藏助理翻拍':'Reproduction by collection assistant'};
 const MAKE=(o)=>Object.assign({titleEn:'',creators:[],exh:'',dims:'',edition:'',location:'',desc:'',descEn:'',kw:'',level:'已收錄典藏',pub:'完全公開',imgs:2,photog:'系辦攝影',promo:'',type:'雕塑作品',col:'',ser:'',featured:false,credit:''},o);
 const W=[
- MAKE({id:'w-000118',title:'山之息',titleEn:'Breath of the Mountain',creators:[['p1','創作者']],year:'2021',medium:'銅',exh:'e1',dims:'86 × 40 × 38 cm',edition:'3/5',location:'本系典藏室',desc:'以脫蠟鑄造表現山體呼吸的節奏。表面保留蠟模上的指痕，讓金屬看起來仍在緩慢變動。',descEn:'Lost-wax bronze evoking the rhythm of a breathing mountain. Fingerprints from the wax model remain on the surface, so the metal seems to be still slowly changing.',kw:'山、脫蠟鑄造、自然、地形',imgs:3,col:'teachers',ser:'t-p1',featured:true,promo:'張明德老師的代表作，曾於教師聯展展出。'}),
+ MAKE({id:'w-000118',title:'山之息',titleEn:'Breath of the Mountain',creators:[['p1','創作者']],year:'2021',medium:'銅',exh:'e1',dims:'86 × 40 × 38 cm',edition:'3/5',location:'本系典藏室',desc:'以脫蠟鑄造表現山體呼吸的節奏。表面保留蠟模上的指痕，讓金屬看起來仍在緩慢變動。',descEn:'Lost-wax bronze evoking the rhythm of a breathing mountain. Fingerprints from the wax model remain on the surface, so the metal seems to be still slowly changing.',kw:'山、脫蠟鑄造、自然、地形',kwEn:'mountain, lost-wax casting, nature, landform',imgs:3,col:'teachers',ser:'t-p1',featured:true,promo:'張明德老師的代表作，曾於教師聯展展出。'}),
  MAKE({id:'w-000119',title:'礦脈',titleEn:'Vein',creators:[['p1','創作者']],year:'2016',medium:'鐵',exh:'e4',dims:'75 × 120 × 60 cm',edition:'單件',location:'作者自藏',desc:'以焊接鐵片層層堆疊，模擬岩層中的礦脈走向。',descEn:'Welded iron plates stacked in layers, following the course of a mineral vein through rock.',kw:'焊接、地質、層次',imgs:3,col:'teachers',ser:'t-p1',featured:true}),
  MAKE({id:'w-000120',title:'回聲',titleEn:'Echo',creators:[['p1','創作者']],year:'2009',medium:'石（花崗岩）',dims:'140 × 60 × 55 cm',edition:'單件',location:'本校藝術大樓前廣場',desc:'一塊花崗岩切開後再以不同角度接合，讓接縫成為作品的主角。',descEn:'',kw:'石雕、戶外、接合',col:'teachers',ser:'t-p1',featured:true}),
  MAKE({id:'w-000121',title:'鑄痕',titleEn:'Casting Marks',creators:[['p1','創作者']],year:'2012',medium:'銅',dims:'32 × 28 × 20 cm',edition:'2/3',location:'作者自藏',desc:'刻意保留澆鑄口與毛邊，讓製作過程留在作品上。',descEn:'Sprues and flashing are deliberately kept, leaving the making process visible.',kw:'脫蠟鑄造、過程',col:'teachers',ser:'t-p1',featured:true}),
@@ -447,12 +447,12 @@ const D=[
  DMAKE({id:'d-000002',g:'article',type:'藝評',title:'火的筆跡：劉雅文的柴燒與容器',titleEn:'Handwriting of Fire: Liu Ya-wen\'s Wood-fired Vessels',authors:[['p21','作者']],date:'2023-03',src:'《當代工藝》（示意刊物）',srcEn:'Contemporary Craft (sample)',issue:'第 112 期',pages:'頁 20–27',abs:'討論劉雅文以柴燒處理「容納與呼吸」的器形雕塑，分析落灰、火痕與器壁開口如何成為作品的語言，並提到〈器之息〉與〈窯變〉。',absEn:'Discusses how ash deposits, flame marks and openings become the language of Liu Ya-wen\'s vessel sculptures.',text:['（示意全文）柴燒是一種把控制權交給火的方法……','（以下全文只在校內網路與學校 VPN 開放）'],pub:'校內限定',holder:'蔡孟儒、《當代工藝》',col:'teachers',ser:'t-p2',sub:'藝評與報導',about:{p:['p2'],w:['w-000131','w-000133'],e:[]},scans:8,kw:'柴燒、器物'}),
  DMAKE({id:'d-000005',g:'article',type:'專訪',title:'在程式與木紋之間：專訪周子傑',titleEn:'Between Code and Grain: An Interview with Chou Tzu-chieh',authors:[['p6','訪談者'],['p3','受訪者']],date:'2024-06',src:'《雕塑系通訊》',srcEn:'Sculpture Department Newsletter',issue:'第 30 期',pages:'頁 4–9',abs:'學生編輯鄭婷專訪周子傑，談他如何在數位建模與傳統木雕之間來回，以及〈演算之形〉的製作過程。',absEn:'',text:['（示意全文）問：你最早是學木雕，後來為什麼開始寫程式？','答：其實是同一件事。木頭有它自己的紋理，程式也有它自己的規則，我做的是在兩種規則之間找到可以對話的地方。'],pub:'完全公開',holder:'雕塑學系',col:'teachers',ser:'t-p3',sub:'訪談',about:{p:['p3'],w:['w-000164'],e:[]},scans:6,inPub:'d-000404',kw:'數位雕塑、木雕'}),
  DMAKE({id:'d-000003',g:'article',type:'展覽評論',title:'材質如何記得時間：評 2023 教師聯展',titleEn:'How Materials Remember Time: On the 2023 Faculty Exhibition',authors:[['p20','作者']],date:'2023-10-02',src:'《藝評線上》（示意網路媒體）',srcEn:'Art Review Online (sample)',abs:'評論 2023 教師聯展「材質的時間」，比較張明德的焊接鐵件、劉雅文的柴燒與周子傑的數位雕塑，認為展覽成功呈現材料本身的時間性。',absEn:'',pub:'僅列目錄',url:'https://（原刊網址，示意）',holder:'黃靜宜、《藝評線上》',col:'archive',ser:'h-press',about:{p:['p1','p2','p3'],w:['w-000119','w-000131','w-000164'],e:['e4']},scans:0,kw:'教師聯展、材質'}),
- DMAKE({id:'d-000004',g:'article',type:'新聞報導',title:'臺藝大雕塑系畢業展「重量」登場',titleEn:'',authors:[['p22','作者']],date:'2025-05-17',src:'《臺北晨報》（示意報紙）',srcEn:'Taipei Morning News (sample)',pages:'A12 版',abs:'報導 2025 雕塑學系畢業展「重量」開幕，介紹展覽主題與 42 位應屆畢業生，並以〈呼吸練習〉為例。',absEn:'',pub:'僅列目錄',holder:'《臺北晨報》',col:'graduation',ser:'g-2025',sub:'評論與報導',about:{p:['p11'],w:['w-000211'],e:['e1']},scans:1,kw:'畢業展'}),
+ DMAKE({id:'d-000004',g:'article',type:'新聞報導',title:'臺藝大雕塑系畢業展「重量」登場',titleEn:'NTUA Sculpture Graduation Show "Weight" Opens',authors:[['p22','作者']],date:'2025-05-17',src:'《臺北晨報》（示意報紙）',srcEn:'Taipei Morning News (sample)',pages:'A12 版',abs:'報導 2025 雕塑學系畢業展「重量」開幕，介紹展覽主題與 42 位應屆畢業生，並以〈呼吸練習〉為例。',absEn:'',pub:'僅列目錄',holder:'《臺北晨報》',col:'graduation',ser:'g-2025',sub:'評論與報導',about:{p:['p11'],w:['w-000211'],e:['e1']},scans:1,kw:'畢業展'}),
  DMAKE({id:'d-000007',g:'av',type:'口述歷史',title:'陳國華教授口述歷史：雕塑科的早年',titleEn:'Oral History of Prof. Chen Kuo-hua: The Early Years',authors:[['p23','受訪者'],['p1','訪談者']],date:'2024-08-15',dur:'92 分鐘',abs:'陳國華教授回憶 1970 年代末到 1990 年代本系工坊、課程與師生的情形，包括早期翻銅設備的來源與第一屆畢業展。附逐字稿。',absEn:'Prof. Chen Kuo-hua recalls the department\'s workshops, courses and people from the late 1970s to the 1990s.',pub:'校內限定',holder:'雕塑學系（受訪者已簽同意書）',col:'archive',ser:'h-oral',about:{p:['p23'],w:[],e:[]},scans:0,kw:'系史、工坊、口述歷史'}),
  DMAKE({id:'d-000301',g:'orig',type:'照片',title:'雕塑科工坊一景',titleEn:'The Sculpture Workshop',credit:'拍攝者不詳',date:'約 1975',dims:'12 × 17 cm（相紙）',abs:'早期雕塑科工坊中，學生在泥塑台前工作的情形。',absEn:'Students working at modelling stands in the early sculpture workshop.',pub:'完全公開',holder:'雕塑學系',col:'archive',ser:'h-photo',scans:1,origLoc:'本系資料室（原件）',kw:'工坊、系史'}),
  DMAKE({id:'d-000302',g:'orig',type:'海報與文宣',title:'1988 雕塑科畢業展海報',titleEn:'1988 Graduation Exhibition Poster',credit:'雕塑科學生會',date:'1988',dims:'78 × 54 cm',abs:'1988 年畢業展的宣傳海報，以手繪字體設計。',absEn:'',pub:'完全公開',holder:'雕塑學系',col:'archive',ser:'h-poster',scans:1,origLoc:'本系資料室（原件）',kw:'海報、畢業展、系史'}),
  DMAKE({id:'d-000303',g:'article',type:'新聞報導',title:'1996 系展報導',titleEn:'Press Report on the 1996 Department Exhibition',credit:'原報社記者',date:'1996',src:'地方報紙（剪報，報名待查）',srcEn:'Local newspaper (clipping)',abs:'地方報紙對 1996 年系展的報導。',absEn:'',pub:'僅列目錄',holder:'原報社',col:'archive',ser:'h-press',scans:1,clip:true,kw:'剪報、系展、系史'}),
- DMAKE({id:'d-000401',g:'pub',type:'展覽圖錄',lib:'catalogue',title:'重量：2025 雕塑學系畢業展',titleEn:'Weight: 2025 Graduation Exhibition',credit:'國立臺灣藝術大學雕塑學系 編',date:'2025',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',npages:'168 頁',isbn:'978-626-0000-00-0（示意）',copies:'3 冊',loc:'本系資料室 EX-2025-01',lang:'中文、英文',abs:'2025 雕塑學系畢業展「重量」的展覽圖錄，收錄 42 位畢業生作品、策展論述與指導老師序文。電子版全文可線上閱讀。',absEn:'Catalogue of the 2025 graduation exhibition, with works by 42 graduates and a curatorial essay.',pub:'完全公開',holder:'雕塑學系',about:{p:[],w:['w-000210','w-000211','w-000212'],e:['e1']},scans:168,kw:'畢業展、圖錄'}),
+ DMAKE({id:'d-000401',g:'pub',type:'展覽圖錄',lib:'catalogue',title:'重量：2025 雕塑學系畢業展',titleEn:'Weight: 2025 Graduation Exhibition',credit:'國立臺灣藝術大學雕塑學系 編',date:'2025',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',placeEn:'New Taipei City',npages:'168 頁',isbn:'978-626-0000-00-0（示意）',isbnEn:'978-626-0000-00-0 (sample)',copies:'3 冊',loc:'本系資料室 EX-2025-01',locEn:'Department Reading Room, EX-2025-01',lang:'中文、英文',abs:'2025 雕塑學系畢業展「重量」的展覽圖錄，收錄 42 位畢業生作品、策展論述與指導老師序文。電子版全文可線上閱讀。',absEn:'Catalogue of the 2025 graduation exhibition, with works by 42 graduates and a curatorial essay.',pub:'完全公開',holder:'雕塑學系',about:{p:[],w:['w-000210','w-000211','w-000212'],e:['e1']},scans:168,kw:'畢業展、圖錄'}),
  DMAKE({id:'d-000008',g:'article',type:'策展論述',title:'重量之後',titleEn:'After Weight',authors:[['p2','作者']],date:'2025',src:'《重量：2025 雕塑學系畢業展》圖錄',srcEn:'Weight (exhibition catalogue)',pages:'頁 6–9',abs:'指導老師劉雅文為 2025 畢業展撰寫的策展論述，說明「重量」從材料、身體與記憶三個方向展開。',absEn:'',text:['（示意全文）「重量」不只是材料的重量……'],pub:'完全公開',holder:'劉雅文',col:'graduation',ser:'g-2025',sub:'評論與報導',inPub:'d-000401',about:{p:[],w:[],e:['e1']},scans:4,kw:'策展、畢業展'}),
  DMAKE({id:'d-000402',g:'pub',type:'展覽圖錄',lib:'catalogue',title:'材質的時間：2023 教師聯展',titleEn:'Time of Materials: 2023 Faculty Exhibition',authors:[['p1','編者']],credit:'',date:'2023',publisher:'國立臺灣藝術大學雕塑學系',place:'新北市',npages:'96 頁',isbn:'（無）',copies:'2 冊',loc:'本系資料室 EX-2023-02',abs:'2023 教師聯展「材質的時間」圖錄，收錄參展教師作品與創作自述。目前只提供書目，實體書在本系資料室。',absEn:'',pub:'僅列目錄',holder:'雕塑學系、各參展教師',about:{p:['p1','p2','p3'],w:['w-000119','w-000131','w-000164'],e:['e4']},scans:0,kw:'教師聯展、圖錄'}),
  DMAKE({id:'d-000403',g:'pub',type:'學位論文',lib:'thesis',title:'銅與時間的皮膚：林秀蘭創作論述',titleEn:'',authors:[['p8','作者']],date:'2014',publisher:'國立臺灣藝術大學雕塑學系碩士班',place:'新北市',npages:'112 頁',loc:'本校圖書館',abs:'林秀蘭的碩士創作論述，說明以銅片拓印牆面、記錄時間痕跡的創作方法，討論〈時間的皮膚〉等作品。',absEn:'',pub:'僅列目錄',url:'https://（臺灣博碩士論文知識加值系統，示意）',holder:'林秀蘭',about:{p:['p8'],w:['w-000140'],e:[]},scans:0,kw:'碩士論文、銅、拓印'}),
@@ -954,7 +954,7 @@ V.work=(id,campus=false)=>{
      <div class="cap">${t('圖','Fig.')} ${S.img+1}${t('／','/')}${nImg}${t('　',' · ')}${views[S.img]}${t('・攝影：',' · Photo: ')}${en()?zhs(PHOTO_EN[w.photog]||w.photog):esc(w.photog)}</div></div>`
    : `<div class="viewer"><div class="ph-none ph-small">${lim?t('校內限定：圖片只在校內網路或學校 VPN 開放。','On-campus only: images are available on the campus network or VPN.'):t('授權確認中，暫不顯示圖片。','Image withheld pending permission.')}</div></div>`;
   const rt=rightsText(w);
-  const cite=t(`${creatorText(w,true)}，《${w.title}》，${w.year}${w.medium?'，'+w.medium:''}。${ORG.zh}${DB.zh.replace('雕塑學系','')}，${SITE}/works/${w.id}/（2026 年 11 月 27 日瀏覽）。`,`${creatorText(w,true)}, ${w.titleEn||w.title}, ${w.year}${w.medium?', '+MEDIA_EN[w.medium]:''}. ${DB.en}, ${ORG.en}. ${SITE}/en/works/${w.id}/ (accessed 27 November 2026).`);
+  const cite=t(`${creatorText(w,true)}，《${w.title}》，${w.year}${w.medium?'，'+w.medium:''}。${ORG.zh}${DB.zh.replace('雕塑學系','')}，${SITE}/works/${w.id}/（2026 年 12 月 10 日瀏覽）。`,`${creatorText(w,true)}, ${w.titleEn||w.title}, ${w.year}${w.medium?', '+MEDIA_EN[w.medium]:''}. ${DB.en}, ${ORG.en}. ${SITE}/en/works/${w.id}/ (accessed 10 December 2026).`);
   const rel=COLL().filter(o=>o.id!==w.id&&(o.creators.some(c=>w.creators.some(d=>d[0]===c[0]))||(w.exh&&o.exh===w.exh)||(w.medium&&o.medium===w.medium))).slice(0,4);
   const fields = full?[
     [t('典藏編號','Record no.'),`<span class="mono">${w.id.toUpperCase()}</span>`],
@@ -967,7 +967,7 @@ V.work=(id,campus=false)=>{
     x?[t('典藏集／系列','Collection'),`<a href="${L('c-'+x.c.id)}">${esc(fzt(x.c.zh,x.c.en))}</a> › <a href="${L('s-'+x.s[0])}">${esc(fzt(x.s[1],x.s[2]))}</a>`]:null,
     e?[t('展覽紀錄','Exhibited'),`<a href="${L('e-'+e.id)}">${esc(fzt(e.zh,e.en))}</a>`]:null,
     w.location?[t('現址','Location'),en()?(LOC_EN[w.location]?esc(LOC_EN[w.location]):fz(w.location,'')):esc(w.location)]:null,
-    w.kw?[t('關鍵字','Keywords'),w.kw.split('、').map(k=>`<a href="${L('search')}" data-q="${esc(k)}">${zhs(k)}</a>`).join(t('、',', '))+(en()?' '+TIP:'')]:null
+    w.kw?[t('關鍵字','Keywords'),(en()&&w.kwEn?w.kwEn.split(', ').map((k,i)=>`<a href="${L('search')}" data-q="${esc(w.kw.split('、')[i]||k)}">${esc(k)}</a>`).join(', '):w.kw.split('、').map(k=>`<a href="${L('search')}" data-q="${esc(k)}">${zhs(k)}</a>`).join(t('、',', '))+(en()?' '+TIP:''))]:null
   ].filter(Boolean).filter(f=>!lim||![t('尺寸','Dimensions'),t('版次／件數','Edition'),t('現址','Location'),t('關鍵字','Keywords')].includes(f[0])) : [
     [t('創作者','Artist'),creatorLinks(w)],
     [t('年份','Date'),`<span class="mono">${esc(w.year)}</span>`],
@@ -1091,11 +1091,11 @@ V.doc=(id,campus=false)=>{
     d.issue?[t('卷期','Issue'),esc(fmtU(d.issue))]:null,
     d.pages?[t('頁碼／版次','Pages'),esc(fmtU(d.pages))]:null,
     d.publisher?[t('出版者','Publisher'),zhs(d.publisher)]:null,
-    d.place?[t('出版地','Place'),zhs(d.place)]:null,
+    d.place?[t('出版地','Place'),en()&&d.placeEn?esc(d.placeEn):zhs(d.place)]:null,
     d.npages?[t('頁數','Pages'),esc(fmtU(d.npages))]:null,
-    d.isbn?[t('ISBN／ISSN','ISBN / ISSN'),`<span class="mono">${esc(d.isbn)}</span>`]:null,
+    d.isbn?[t('ISBN／ISSN','ISBN / ISSN'),`<span class="mono">${esc(en()&&d.isbnEn?d.isbnEn:d.isbn)}</span>`]:null,
     d.copies?[t('館藏冊數','Copies'),esc(fmtU(d.copies))]:null,
-    d.loc?[t('存放位置','Location'),zhs(d.loc)]:null,
+    d.loc?[t('存放位置','Location'),en()&&d.locEn?esc(d.locEn):zhs(d.loc)]:null,
     d.dims?[t('尺寸／頁數','Extent'),esc(fmtU(d.dims))]:null,
     d.dur?[t('長度','Duration'),esc(fmtU(d.dur))+t('・附逐字稿','; transcript')]:null,
     d.origLoc?[t('原件保存','Original'),zhs(d.origLoc)]:null,
@@ -1110,7 +1110,7 @@ V.doc=(id,campus=false)=>{
   ].filter(Boolean);
   const contains=D.filter(o=>o.inPub===d.id&&dVis(o));
   const rt=dRights(d,campus);
-  const cite=t(`${dAuthorText(d).replace(/（.*?）/g,'')||d.credit}，${dq(d)[0]}${d.title}${dq(d)[1]}，${[d.src,d.issue,d.pages,d.publisher].filter(Boolean).join('，')}，${d.date}。${ORG.zh}作品與典藏資料庫，${SITE}/documents/${d.id}/（2026 年 12 月 10 日瀏覽）。`,`${dAuthorText(d)}, "${d.titleEn||d.title}", ${d.date}. ${DB.en}, ${SITE}/en/documents/${d.id}/.`);
+  const cite=t(`${dAuthorText(d).replace(/（.*?）/g,'')||d.credit}，${dq(d)[0]}${d.title}${dq(d)[1]}，${[d.src,d.issue,d.pages,d.publisher].filter(Boolean).join('，')}，${d.date}。${ORG.zh}作品與典藏資料庫，${SITE}/documents/${d.id}/（2026 年 12 月 10 日瀏覽）。`,`${dAuthorText(d)}, "${d.titleEn||d.title}", ${d.date}. ${DB.en}, ${SITE}/en/documents/${d.id}/, accessed 10 December 2026.`);
   const durl=(en()?'/en':'')+(campus?'/campus':'')+'/documents/'+d.id+'/';
   return `<div class="crumb">${crumb}</div>
   ${campus?`<div class="cband"><b>${t('校內限定','ON CAMPUS')}</b><span>${t('本頁只在校內網路與學校 VPN 開放，供校內教學與研究閱讀。請勿下載、截圖轉傳。','Available only on the campus network and university VPN.')}</span></div>`:''}
@@ -1511,7 +1511,7 @@ function applyGeo(){
   s.textContent=g?JSON.stringify(g.ld):'{}';
   setHead(g);
   document.title=g&&g.title?`${g.title}｜${t('雕塑學系典藏','NTUA Sculpture Collections')}`:'雕塑學系典藏區原型';
-  const d=$('#geo'); d.hidden=!S.geo; $('#tGeo').setAttribute('aria-pressed',S.geo);
+  const d=$('#geo'); d.hidden=!S.geo; d.style.top=innerWidth>700?$('#proto').offsetHeight+'px':''; $('#tGeo').setAttribute('aria-pressed',S.geo);
   if(!S.geo) return;
   d.innerHTML=`<header><b>搜尋引擎檢視：這一頁給搜尋引擎與 AI 讀的資料</b><button class="btn sm" type="button" id="geoClose">關閉</button></header><div class="body">${g?`
    <p class="muted" style="margin-top:0">下面這些資料寫在網頁原始碼的 &lt;head&gt; 裡，讀者看不到，搜尋引擎與 AI 會讀。全部由後台欄位自動產生，編輯不需要懂技術。</p>
